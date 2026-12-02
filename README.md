@@ -76,6 +76,7 @@ I'm a Data Scientist and AI/ML Engineer . I build machine learning projects end 
 
 | Certification | Issuer | Date |
 | :-- | :-- | :-- |
+| Data Visualisation: Empowering Business with Effective Insights (Forage) | Tata Group | Nov 2026 |
 | Tata GenAI Powered Data Analytics Job Simulation (Forage) | Tata Group | Nov 2026 |
 | OCI 2025 Certified Data Science Professional | Oracle | Sep 2025 |
 | OCI 2025 Certified Generative AI Professional | Oracle | Sep 2025 |
