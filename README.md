@@ -65,6 +65,11 @@ I'm a Data Scientist and AI/ML Engineer . I build machine learning projects end 
 - Worked on data science projects, cleaning and preprocessing raw data to improve its integrity.
 - Ran exploratory data analysis (EDA) to surface insights and trends.
 
+**Web Development Intern** · Upflairs Pvt Ltd<br />
+<sub>Aug 2023 – Sep 2023 · Internship · Jaipur, Rajasthan</sub>
+
+- Built and designed web pages with HTML, CSS and JavaScript, with a focus on responsive design and debugging.
+
 <br />
 
 ## Certifications
