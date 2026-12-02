@@ -18,7 +18,7 @@
 <img src="https://komarev.com/ghpvc/?username=siddharth0444&label=Profile%20views&color=0EA5E9&style=flat-square" alt="Profile views" />
 
 <p>
-  <a href="#about-me">About</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#certifications">Certifications</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#technical-skills">Skills</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#featured-projects">Projects</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#github-statistics">Stats</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#connect-with-me">Contact</a>
+  <a href="#about-me">About</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#experience">Experience</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#certifications">Certifications</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#technical-skills">Skills</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#featured-projects">Projects</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#github-statistics">Stats</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#connect-with-me">Contact</a>
 </p>
 
 </div>
@@ -51,6 +51,13 @@ I'm a Data Scientist and AI/ML Engineer . I build machine learning projects end 
 - Most interested in turning raw data into models and tools that answer a concrete question.
 - Every project ships with reproducible notebooks, documented results, automated tests, CI, and clearly stated limitations.
 - Open to Data Scientist and Machine Learning Engineer roles, and available to start immediately.
+
+<br />
+
+## Experience
+
+**Data Science Intern** · Cognifyz IT Solutions Pvt. Ltd.<br />
+<sub>Aug 2026 – Nov 2026 · Full-time · Remote</sub>
 
 <br />
 
