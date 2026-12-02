@@ -48,6 +48,7 @@ I'm a Data Scientist and AI/ML Engineer . I build machine learning projects end 
 ## About Me
 
 - BTech in Computer Science and Engineering, Jaipur Engineering College and Research Centre (JECRC), 2022–2026.
+- Two data science internships: Cognifyz IT Solutions (2026, remote) and Upflairs (2024), plus a web development internship at Upflairs (2023).
 - Most interested in turning raw data into models and tools that answer a concrete question.
 - Every project ships with reproducible notebooks, documented results, automated tests, CI, and clearly stated limitations.
 - Open to Data Scientist and Machine Learning Engineer roles, and available to start immediately.
