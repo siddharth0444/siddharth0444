@@ -76,6 +76,7 @@ I'm a Data Scientist and AI/ML Engineer . I build machine learning projects end 
 
 | Certification | Issuer | Date |
 | :-- | :-- | :-- |
+| OCI Certified Foundations Associate: Agentic AI | Oracle | Nov 2026 |
 | AI Skills Passport (EY and Microsoft) | EY | Nov 2026 |
 | Data Visualisation: Empowering Business with Effective Insights (Forage) | Tata Group | Nov 2026 |
 | Tata GenAI Powered Data Analytics Job Simulation (Forage) | Tata Group | Nov 2026 |
