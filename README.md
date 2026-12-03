@@ -64,7 +64,7 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 **Data Science Intern** · Upflairs Pvt Ltd<br />
 <sub>Jul 2024 – Aug 2024 · Internship · Kota, Rajasthan</sub>
 
-- Worked on data science projects, cleaning and preprocessing raw data to improve its integrity.
+- Worked on data science projects, cleaning and preprocessing raw data to improve data integrity.
 - Ran exploratory data analysis (EDA) to surface insights and trends.
 
 **Web Development Intern** · Upflairs Pvt Ltd<br />
