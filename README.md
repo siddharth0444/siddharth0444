@@ -149,7 +149,6 @@ flowchart LR
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/siddharth0444/india-air-quality-analysis/main/reports/figures/03_lockdown_overview.png" alt="Lockdown effect on each pollutant, adjusted for pre-lockdown trend" width="49%" />
-  <img src="https://raw.githubusercontent.com/siddharth0444/india-air-quality-analysis/main/reports/figures/07_diwali_profiles.png" alt="PM2.5 around Diwali in North and South India" width="49%" />
 </p>
 
 </details>
