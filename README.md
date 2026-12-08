@@ -127,27 +127,6 @@ Predicts which credit card customers will miss next month's payment, explains ev
 
 `Python` `scikit-learn` `Pandas` `Streamlit` `Matplotlib` `pytest` `GitHub Actions`
 
-**Architecture**
-
-```mermaid
-flowchart TB
-    subgraph P["Training pipeline"]
-        direction LR
-        A[("UCI credit card<br/>dataset · 30k customers")] --> B["Load and validate<br/>80/20 stratified split"]
-        B --> C["5-fold CV comparison<br/>baseline · logistic reg · gradient boosting"]
-        C --> D["Random search tuning<br/>on log loss"]
-        D --> E["Cost-based threshold<br/>from out-of-fold predictions"]
-        E --> F["Final fit and one-time<br/>test-set evaluation"]
-    end
-    subgraph O["Outputs and app"]
-        direction LR
-        G["Explainability<br/>importance + reason codes"] --> I[("Model artifact<br/>+ metadata + tables")]
-        H["Fairness audit<br/>sex · age · education · marital"] --> I
-        I --> J["Streamlit app<br/>score · decision policy · model card"]
-    end
-    P --> O
-```
-
 ### [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis)
 
 <img src="https://img.shields.io/badge/Status-Completed-2EA043?style=flat-square&labelColor=161B22" alt="Status: Completed" />
