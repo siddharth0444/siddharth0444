@@ -116,7 +116,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 ### [Personal Portfolio Website](https://github.com/siddharth0444/siddharth-portfolio)
 
 <img src="https://img.shields.io/badge/Status-Live-2EA043?style=flat-square&labelColor=161B22" alt="Status: Live" />
-<a href="https://siddharth-portfolio-navy.vercel.app"><img src="https://img.shields.io/badge/Live_site-Open_portfolio-000000?style=flat-square&logo=vercel&logoColor=white&labelColor=161B22" alt="Live site: open the portfolio" /></a>
 
 <br />
 
