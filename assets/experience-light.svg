@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 170" width="840" height="170" role="img" aria-label="Experience timeline, 2023 to now" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="105" y1="0" x2="735" y2="0"><stop offset="0.000" stop-color="#F472B6"/><stop offset="0.333" stop-color="#38BDF8"/><stop offset="0.667" stop-color="#34D399"/><stop offset="1.000" stop-color="#FBBF24"/></linearGradient></defs>
+  <style>
+    .ring, .beat { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .ring { animation: ring 7s ease-out infinite; }
+    .beat { animation: beat 2s ease-out infinite; }
+    .light { opacity: 0; animation: travel 7s linear infinite; }
+    @keyframes ring { 0% { opacity: .9; transform: scale(1); } 18%, 100% { opacity: 0; transform: scale(2.6); } }
+    @keyframes beat { 0% { opacity: .9; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(2.4); } }
+    @keyframes travel { 0% { opacity: 1; transform: translateX(0); } 69% { opacity: 1; } 70%, 100% { opacity: 0; transform: translateX(630px); } }
+    @media (prefers-reduced-motion: reduce) { .ring, .beat, .light { animation: none; } }
+  </style>
+  <path d="M105 62H735" stroke="#D1D9E0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M105 62H735" stroke="url(#path)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <circle class="light" cx="105" cy="62" r="5" fill="#1F2328"/>
+  <g text-anchor="middle">
+    <circle class="ring" cx="105" cy="62" r="9" fill="none" stroke="#F472B6" stroke-width="2" style="animation-delay:0.00s"/>
+    <circle cx="105" cy="62" r="9" fill="#F472B6" stroke="#F472B6" stroke-width="3"/>
+    <text x="105" y="32" font-size="17" font-weight="700" fill="#1F2328">2023</text>
+    <text x="105" y="108" font-size="19" font-weight="600" fill="#1F2328">Web Development</text>
+    <text x="105" y="133" font-size="16" fill="#59636E">Intern · Upflairs</text>
+  </g>
+  <g text-anchor="middle">
+    <circle class="ring" cx="315" cy="62" r="9" fill="none" stroke="#38BDF8" stroke-width="2" style="animation-delay:1.63s"/>
+    <circle cx="315" cy="62" r="9" fill="#38BDF8" stroke="#38BDF8" stroke-width="3"/>
+    <text x="315" y="32" font-size="17" font-weight="700" fill="#1F2328">2024</text>
+    <text x="315" y="108" font-size="19" font-weight="600" fill="#1F2328">Data Science</text>
+    <text x="315" y="133" font-size="16" fill="#59636E">Intern · Upflairs</text>
+  </g>
+  <g text-anchor="middle">
+    <circle class="ring" cx="525" cy="62" r="9" fill="none" stroke="#34D399" stroke-width="2" style="animation-delay:3.27s"/>
+    <circle cx="525" cy="62" r="9" fill="#34D399" stroke="#34D399" stroke-width="3"/>
+    <text x="525" y="32" font-size="17" font-weight="700" fill="#1F2328">2026</text>
+    <text x="525" y="108" font-size="19" font-weight="600" fill="#1F2328">Data Science</text>
+    <text x="525" y="133" font-size="16" fill="#59636E">Intern · Cognifyz</text>
+  </g>
+  <g text-anchor="middle">
+    <circle class="beat" cx="735" cy="62" r="9" fill="none" stroke="#FBBF24" stroke-width="2" style="animation-delay:0.00s"/>
+    <circle cx="735" cy="62" r="9" fill="#FFFFFF" stroke="#FBBF24" stroke-width="3"/>
+    <text x="735" y="32" font-size="17" font-weight="700" fill="#1F2328">Now</text>
+    <text x="735" y="108" font-size="19" font-weight="600" fill="#1F2328">Open to work</text>
+    <text x="735" y="133" font-size="16" fill="#59636E">Data Science · ML</text>
+  </g>
+</svg>
