@@ -126,22 +126,6 @@ How much did the 2020 COVID-19 lockdown and Diwali really change air quality in 
 
 `Python` `Pandas` `NumPy` `Matplotlib` `Seaborn` `pytest` `GitHub Actions`
 
-**Architecture**
-
-```mermaid
-flowchart LR
-    A[("CPCB daily data<br/>26 cities · 2015–2020")] --> B["Cleaning<br/>known sensor faults · impossible values"]
-    B --> C["Coverage checks<br/>keep cities with enough data"]
-    C --> D["Lockdown analysis<br/>difference-in-differences"]
-    D --> E["Weekly block bootstrap<br/>+ 6 sensitivity checks"]
-    C --> F["Diwali event study<br/>two-sided baseline"]
-    C --> G["Seasonal profiles<br/>monthly PM2.5"]
-    E --> H[("Figures and tables")]
-    F --> H
-    G --> H
-    H --> I["Reproducible notebooks"]
-```
-
 ### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
 
 <img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
