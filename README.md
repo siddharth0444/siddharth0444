@@ -120,7 +120,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 A notebook-style portfolio that presents my work the way I'd present an analysis.
 
-- Certifications and achievements in one place.
 - Single-page React application built with Vite and deployed on Vercel.
 
 <br />
