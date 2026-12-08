@@ -117,8 +117,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
 
-An NLP analytics tool for support tickets that classifies ticket intent, estimates sentiment and flags urgent tickets for triage.
-
 ### [Personal Portfolio Website](https://github.com/siddharth0444/siddharth-portfolio)
 
 <img src="https://img.shields.io/badge/Status-Live-2EA043?style=flat-square&labelColor=161B22" alt="Status: Live" />
