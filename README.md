@@ -124,8 +124,6 @@ A notebook-style portfolio that presents my work the way I'd present an analysis
 - Certifications and achievements in one place.
 - Single-page React application built with Vite and deployed on Vercel.
 
-`React` `Vite` `JavaScript` `CSS` `Vercel`
-
 <br />
 
 ## GitHub Statistics
