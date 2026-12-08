@@ -124,8 +124,6 @@ How much did the 2020 COVID-19 lockdown and Diwali really change air quality in 
 - Found and documented sensor faults that change conclusions, such as a faulty CO sensor that made Ahmedabad's AQI look worse than Delhi's.
 - Tested analysis package, reproducible notebooks and CI.
 
-`Python` `Pandas` `NumPy` `Matplotlib` `Seaborn` `pytest` `GitHub Actions`
-
 ### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
 
 <img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
