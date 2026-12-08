@@ -58,6 +58,15 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 ## Experience
 
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
+  <img src="assets/experience-light.svg" alt="Timeline: Web Development Intern at Upflairs in 2023, Data Science Intern at Upflairs in 2024, Data Science Intern at Cognifyz in 2026, open to work now" width="840" />
+</picture>
+
+</div>
+
 **Data Science Intern** · Cognifyz IT Solutions Pvt. Ltd.<br />
 <sub>Aug 2026 – Nov 2026 · Full-time · Remote</sub>
 
