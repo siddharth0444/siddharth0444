@@ -119,7 +119,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 An NLP analytics tool for support tickets that classifies ticket intent, estimates sentiment and flags urgent tickets for triage.
 
-- Intent classification with TF-IDF and Logistic Regression.
 - Lexicon-based sentiment baseline and a transparent, rule-based priority score.
 - FastAPI endpoints for single-ticket and batch (CSV) prediction, plus a Streamlit and Plotly dashboard.
 - Automated tests with pytest, linting with Ruff and a passing GitHub Actions CI pipeline.
