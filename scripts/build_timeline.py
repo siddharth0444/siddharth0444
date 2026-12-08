@@ -1,0 +1,69 @@
+"""Build the animated Experience timeline (dark and light) used in the README.
+
+Run: python3 scripts/build_timeline.py
+"""
+
+from pathlib import Path
+
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
+STOPS = [
+    ("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
+    ("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
+    ("2026", "Data Science", "Intern · Cognifyz", "#34D399"),
+    ("Now", "Open to work", "Data Science · ML", "#FBBF24"),
+]
+
+THEMES = {
+    "dark": {"text": "#E6EDF3", "muted": "#9198A1", "line": "#30363D", "page": "#0D1117"},
+    "light": {"text": "#1F2328", "muted": "#59636E", "line": "#D1D9E0", "page": "#FFFFFF"},
+}
+
+WIDTH, HEIGHT, LINE_Y, STEP = 840, 170, 62, 210
+LOOP = 7  # seconds for the light to travel the line once
+
+
+def build(theme):
+    first, last = STEP // 2, WIDTH - STEP // 2
+    stops = []
+    for i, (year, title, detail, color) in enumerate(STOPS):
+        x = first + i * STEP
+        # The light crosses the line in the first 70% of the loop
+        delay = LOOP * 0.7 * i / (len(STOPS) - 1)
+        now = i == len(STOPS) - 1
+        core = theme["page"] if now else color
+        stops.append(f"""
+  <g text-anchor="middle">
+    <circle class="{'beat' if now else 'ring'}" cx="{x}" cy="{LINE_Y}" r="9" fill="none" stroke="{color}" stroke-width="2" style="animation-delay:{0 if now else delay:.2f}s"/>
+    <circle cx="{x}" cy="{LINE_Y}" r="9" fill="{core}" stroke="{color}" stroke-width="3"/>
+    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if theme is THEMES['dark'] else theme['text']}">{year}</text>
+    <text x="{x}" y="108" font-size="19" font-weight="600" fill="{theme['text']}">{title}</text>
+    <text x="{x}" y="133" font-size="16" fill="{theme['muted']}">{detail}</text>
+  </g>""")
+
+    gradient = "".join(
+        f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{s[3]}"/>' for i, s in enumerate(STOPS)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Experience timeline, 2023 to now" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="{first}" y1="0" x2="{last}" y2="0">{gradient}</linearGradient></defs>
+  <style>
+    .ring, .beat {{ opacity: 0; transform-box: fill-box; transform-origin: center; }}
+    .ring {{ animation: ring {LOOP}s ease-out infinite; }}
+    .beat {{ animation: beat 2s ease-out infinite; }}
+    .light {{ opacity: 0; animation: travel {LOOP}s linear infinite; }}
+    @keyframes ring {{ 0% {{ opacity: .9; transform: scale(1); }} 18%, 100% {{ opacity: 0; transform: scale(2.6); }} }}
+    @keyframes beat {{ 0% {{ opacity: .9; transform: scale(1); }} 80%, 100% {{ opacity: 0; transform: scale(2.4); }} }}
+    @keyframes travel {{ 0% {{ opacity: 1; transform: translateX(0); }} 69% {{ opacity: 1; }} 70%, 100% {{ opacity: 0; transform: translateX({last - first}px); }} }}
+    @media (prefers-reduced-motion: reduce) {{ .ring, .beat, .light {{ animation: none; }} }}
+  </style>
+  <path d="M{first} {LINE_Y}H{last}" stroke="{theme['line']}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M{first} {LINE_Y}H{last}" stroke="url(#path)" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <circle class="light" cx="{first}" cy="{LINE_Y}" r="5" fill="{theme['text']}"/>{''.join(stops)}
+</svg>
+"""
+
+
+if __name__ == "__main__":
+    ASSETS.mkdir(exist_ok=True)
+    for name, theme in THEMES.items():
+        (ASSETS / f"experience-{name}.svg").write_text(build(theme), encoding="utf-8")
