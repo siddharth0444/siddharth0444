@@ -155,7 +155,6 @@ flowchart TB
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/siddharth0444/credit-risk-scorer/main/reports/figures/05_cost_curve.png" alt="Cost per customer at each decision threshold, minimised at 0.17" width="49%" />
-  <img src="https://raw.githubusercontent.com/siddharth0444/credit-risk-scorer/main/reports/figures/08_reasons_low.png" alt="Reason codes for a low-risk customer" width="49%" />
 </p>
 
 </details>
