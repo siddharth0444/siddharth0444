@@ -61,8 +61,8 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
-  <img src="assets/experience-light.svg" alt="Timeline: Web Development Intern at Upflairs in 2023, Data Science Intern at Upflairs in 2024, Data Science Intern at Cognifyz in 2026, open to work now" width="840" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/experience-dark.svg" />
+  <img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/experience-light.svg" alt="Timeline: Web Development Intern at Upflairs in 2023, Data Science Intern at Upflairs in 2024, Data Science Intern at Cognifyz in 2026, open to work now" width="840" />
 </picture>
 
 </div>
