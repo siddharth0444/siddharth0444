@@ -70,6 +70,15 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 **Data Science Intern** · Cognifyz IT Solutions Pvt. Ltd.<br />
 <sub>Aug 2026 – Nov 2026 · Full-time · Remote</sub>
 
+Supported data-driven projects from raw data to insights.
+
+- Collected, cleaned and prepared datasets using Python, Pandas and NumPy.
+- Performed exploratory data analysis to find patterns, trends and useful insights.
+- Applied machine learning techniques to analyze data and evaluate model performance.
+- Presented findings clearly and used Git to keep work organized.
+
+`Python` `Pandas` `NumPy` `Data Analysis` `Data Cleaning` `Machine Learning`
+
 **Data Science Intern** · Upflairs Pvt Ltd<br />
 <sub>Jul 2024 – Aug 2024 · Internship · Kota, Rajasthan</sub>
 
