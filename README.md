@@ -116,7 +116,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 ### [Credit Risk Scorer](https://github.com/siddharth0444/credit-risk-scorer)
 
 <img src="https://img.shields.io/badge/Status-Completed-2EA043?style=flat-square&labelColor=161B22" alt="Status: Completed" />
-<a href="https://credit-risk-scorer-h3p79hjdzkyvnondvpcp95.streamlit.app/"><img src="https://img.shields.io/badge/Live_demo-Open_app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white&labelColor=161B22" alt="Live demo: open the app" /></a>
 
 ### [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis)
 
