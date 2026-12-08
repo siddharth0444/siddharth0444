@@ -148,17 +148,6 @@ flowchart TB
     P --> O
 ```
 
-<details>
-<summary><b>Screenshots</b></summary>
-
-<br />
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/siddharth0444/credit-risk-scorer/main/reports/figures/05_cost_curve.png" alt="Cost per customer at each decision threshold, minimised at 0.17" width="49%" />
-</p>
-
-</details>
-
 ### [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis)
 
 <img src="https://img.shields.io/badge/Status-Completed-2EA043?style=flat-square&labelColor=161B22" alt="Status: Completed" />
