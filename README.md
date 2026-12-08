@@ -117,8 +117,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <img src="https://img.shields.io/badge/Status-Completed-2EA043?style=flat-square&labelColor=161B22" alt="Status: Completed" />
 
-How much did the 2020 COVID-19 lockdown and Diwali really change air quality in 26 Indian cities? An analysis of CPCB pollution data (2015–2020) that corrects for pre-existing trends instead of making a naive before-and-after comparison.
-
 ### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
 
 <img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
