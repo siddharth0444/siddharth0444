@@ -119,7 +119,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 An NLP analytics tool for support tickets that classifies ticket intent, estimates sentiment and flags urgent tickets for triage.
 
-- Automated tests with pytest, linting with Ruff and a passing GitHub Actions CI pipeline.
 - Currently trained on synthetic demo data. A human-labelled benchmark and model comparison are next on the roadmap.
 
 ### [Personal Portfolio Website](https://github.com/siddharth0444/siddharth-portfolio)
