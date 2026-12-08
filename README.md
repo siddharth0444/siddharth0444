@@ -119,7 +119,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 How much did the 2020 COVID-19 lockdown and Diwali really change air quality in 26 Indian cities? An analysis of CPCB pollution data (2015–2020) that corrects for pre-existing trends instead of making a naive before-and-after comparison.
 
-- Found and documented sensor faults that change conclusions, such as a faulty CO sensor that made Ahmedabad's AQI look worse than Delhi's.
 - Tested analysis package, reproducible notebooks and CI.
 
 ### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
