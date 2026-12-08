@@ -127,22 +127,6 @@ An NLP analytics tool for support tickets that classifies ticket intent, estimat
 
 `Python` `scikit-learn` `FastAPI` `Streamlit` `Plotly` `pytest` `Ruff` `GitHub Actions`
 
-**Architecture**
-
-```mermaid
-flowchart LR
-    A[("Demo ticket data<br/>synthetic")] --> B["Training<br/>TF-IDF + Logistic Regression"]
-    B --> C[("Intent model<br/>joblib")]
-    C --> D["Ticket predictor"]
-    D --> D1["Text normalisation"]
-    D1 --> D2["Intent + confidence"]
-    D1 --> D3["Lexicon sentiment"]
-    D2 --> D4["Rule-based priority"]
-    D3 --> D4
-    D --> E["FastAPI<br/>/predict · /analyze-csv · /health"]
-    D --> F["Streamlit + Plotly<br/>dashboard"]
-```
-
 ### [Personal Portfolio Website](https://github.com/siddharth0444/siddharth-portfolio)
 
 <img src="https://img.shields.io/badge/Status-Live-2EA043?style=flat-square&labelColor=161B22" alt="Status: Live" />
