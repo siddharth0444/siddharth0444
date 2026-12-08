@@ -125,8 +125,6 @@ Predicts which credit card customers will miss next month's payment, explains ev
 - Per-customer reason codes and a fairness audit across sex, age, education and marital status, which are excluded from the model's inputs.
 - Streamlit app to score customers and explore the decision policy; 32 tests and CI.
 
-`Python` `scikit-learn` `Pandas` `Streamlit` `Matplotlib` `pytest` `GitHub Actions`
-
 ### [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis)
 
 <img src="https://img.shields.io/badge/Status-Completed-2EA043?style=flat-square&labelColor=161B22" alt="Status: Completed" />
