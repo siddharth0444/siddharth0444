@@ -111,10 +111,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <br />
 
-## Featured Projects
-
-<br />
-
 ## GitHub Statistics
 
 <div align="center">
