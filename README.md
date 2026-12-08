@@ -113,10 +113,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 ## Featured Projects
 
-### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
-
-<img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
-
 ### [Personal Portfolio Website](https://github.com/siddharth0444/siddharth-portfolio)
 
 <img src="https://img.shields.io/badge/Status-Live-2EA043?style=flat-square&labelColor=161B22" alt="Status: Live" />
