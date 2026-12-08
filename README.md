@@ -142,17 +142,6 @@ flowchart LR
     H --> I["Reproducible notebooks"]
 ```
 
-<details>
-<summary><b>Screenshots</b></summary>
-
-<br />
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/siddharth0444/india-air-quality-analysis/main/reports/figures/03_lockdown_overview.png" alt="Lockdown effect on each pollutant, adjusted for pre-lockdown trend" width="49%" />
-</p>
-
-</details>
-
 ### [SupportIQ: Customer Support Intelligence](https://github.com/siddharth0444/supportiq-customer-support-intelligence)
 
 <img src="https://img.shields.io/badge/Status-In_development_(MVP)-D29922?style=flat-square&labelColor=161B22" alt="Status: In development (MVP)" />
