@@ -141,7 +141,7 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <div align="center">
 
-I'm looking for Data Science , Machine Learning roles where I can work on real data problems. If you're hiring, or would like to collaborate on an ML project, I'd be glad to hear from you.
+I'm looking for Data Science , Machine Learning , AI roles where I can work on real data problems. If you're hiring, or would like to collaborate on an ML project, I'd be glad to hear from you.
 
 <br /><br />
 
