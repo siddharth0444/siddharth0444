@@ -15,10 +15,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2
         with:
-          # LinkedIn refuses automated requests. Mail links are skipped by default.
+          # LinkedIn refuses automated requests and Streamlit sends them through a login redirect.
+          # The snake images are drawn by this repo's own workflow. Mail links are skipped by default.
           args: >-
             --no-progress
             --exclude 'linkedin\.com'
+            --exclude 'streamlit\.app'
+            --exclude 'siddharth0444/output/'
             --accept '200,429'
             README.md
           fail: true
