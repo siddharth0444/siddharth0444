@@ -44,6 +44,12 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 - Serving models through FastAPI services and Streamlit dashboards, backed by tests and CI
 - LLM and AI engineering: prompt engineering, AI workflows, command-line integrations and testing, with deployment on Vercel
 
+**Right now**
+
+- Taking SupportIQ from synthetic demo data to a human-labelled benchmark.
+- Building Deckhand, my phone-to-Mac AI agent, past its working prototype.
+- Looking for Data Scientist and ML Engineer roles, and ready to start immediately.
+
 <br />
 
 ## About Me
