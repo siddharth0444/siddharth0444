@@ -44,6 +44,12 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 - Serving models through FastAPI services and Streamlit dashboards, backed by tests and CI
 - LLM and AI engineering: prompt engineering, AI workflows, command-line integrations and testing, with deployment on Vercel
 
+**Right now**
+
+- Taking SupportIQ from synthetic demo data to a human-labelled benchmark.
+- Building Deckhand, my phone-to-Mac AI agent, past its working prototype.
+- Looking for Data Scientist and ML Engineer roles, and ready to start immediately.
+
 <br />
 
 ## About Me
@@ -100,6 +106,10 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <img src="https://img.shields.io/badge/scikit--learn-161B22?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" alt="scikit-learn" /><img src="https://img.shields.io/badge/Supervised_Learning-161B22?style=for-the-badge" alt="Supervised Learning" /><img src="https://img.shields.io/badge/Unsupervised_Learning-161B22?style=for-the-badge" alt="Unsupervised Learning" /><img src="https://img.shields.io/badge/Model_Evaluation-161B22?style=for-the-badge" alt="Model Evaluation" />
 
+**Web, apps and AI engineering**
+
+<img src="https://img.shields.io/badge/TypeScript-161B22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" /><img src="https://img.shields.io/badge/React-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /><img src="https://img.shields.io/badge/React_Native-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" /><img src="https://img.shields.io/badge/Electron-161B22?style=for-the-badge&logo=electron&logoColor=9FEAF9" alt="Electron" /><img src="https://img.shields.io/badge/Vite-161B22?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite" /><img src="https://img.shields.io/badge/Claude_API-161B22?style=for-the-badge&logo=anthropic&logoColor=D97757" alt="Claude API" /><img src="https://img.shields.io/badge/Vercel-161B22?style=for-the-badge&logo=vercel&logoColor=E6EDF3" alt="Vercel" />
+
 **Tools used in my projects**
 
 <img src="https://img.shields.io/badge/Jupyter-161B22?style=for-the-badge&logo=jupyter&logoColor=F37626" alt="Jupyter" /><img src="https://img.shields.io/badge/Streamlit-161B22?style=for-the-badge&logo=streamlit&logoColor=FF4B4B" alt="Streamlit" /><img src="https://img.shields.io/badge/FastAPI-161B22?style=for-the-badge&logo=fastapi&logoColor=009688" alt="FastAPI" /><img src="https://img.shields.io/badge/pytest-161B22?style=for-the-badge&logo=pytest&logoColor=0A9EDC" alt="pytest" /><img src="https://img.shields.io/badge/Ruff-161B22?style=for-the-badge&logo=ruff&logoColor=D7FF64" alt="Ruff" /><img src="https://img.shields.io/badge/Git-161B22?style=for-the-badge&logo=git&logoColor=F05032" alt="Git" /><img src="https://img.shields.io/badge/GitHub_Actions-161B22?style=for-the-badge&logo=githubactions&logoColor=2088FF" alt="GitHub Actions" /><img src="https://img.shields.io/badge/VS_Code-161B22?style=for-the-badge&logo=visualstudiocode&logoColor=007ACC" alt="VS Code" /><img src="https://img.shields.io/badge/Antigravity-161B22?style=for-the-badge&logo=google&logoColor=8AB4F8" alt="Antigravity" />
@@ -124,6 +134,13 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=siddharth0444&theme=github-dark-blue&hide_border=true&background=0D1117" />
   <img src="https://streak-stats.demolab.com?user=siddharth0444&theme=default&hide_border=true" alt="GitHub contribution streak" />
+</picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siddharth0444/siddharth0444/output/github-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/output/github-snake.svg" alt="A snake eating my GitHub contribution graph" width="100%" />
 </picture>
 
 </div>
