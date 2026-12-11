@@ -152,6 +152,13 @@ Supported data-driven projects from raw data to insights.
   <img src="https://streak-stats.demolab.com?user=siddharth0444&theme=default&hide_border=true" alt="GitHub contribution streak" />
 </picture>
 
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siddharth0444/siddharth0444/output/github-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/output/github-snake.svg" alt="A snake eating my GitHub contribution graph" width="100%" />
+</picture>
+
 </div>
 
 <br />
