@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/banner.svg" alt="Siddharth Rajak — Data Science · Machine Learning" width="100%" />
 
