@@ -1,0 +1,36 @@
+name: Merge Dependabot updates
+
+# Merges Dependabot's pull requests once every other check on them has passed
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    # Only Dependabot's own pull requests, opened from a branch in this repo
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - name: Wait for the other checks
+        run: |
+          sleep 15  # give the other checks time to start
+          for _ in $(seq 60); do
+            # Every check but this job, reduced to its state: pass, fail, pending, skipping or cancel
+            states=$(gh pr checks "$PR_URL" --json name,bucket \
+              --jq '[.[] | select(.name != "merge") | .bucket] | unique | join(",")')
+            case "$states" in
+              *fail*|*cancel*) echo "A check failed ($states), so this update needs a look by hand"; exit 1 ;;
+              *pending*) sleep 10 ;;
+              *) echo "Checks done: ${states:-none}"; exit 0 ;;
+            esac
+          done
+          echo "Checks still running after 10 minutes"; exit 1
+
+      - name: Merge
+        run: gh pr merge "$PR_URL" --merge --delete-branch
