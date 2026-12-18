@@ -23,7 +23,7 @@ WIDTH, HEIGHT, LINE_Y, STEP = 840, 170, 62, 210
 LOOP = 7  # seconds for the light to travel the line once
 
 
-def build(theme):
+def build(theme: dict[str, str]) -> str:
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
