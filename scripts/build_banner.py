@@ -56,6 +56,7 @@ def build() -> str:
 
     line = f"M{px(0):.1f} {py(intercept):.1f}L{px(1):.1f} {py(intercept + slope):.1f}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Siddharth Rajak, Data Science and Machine Learning" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Siddharth Rajak, Data Science and Machine Learning</title>
   <defs><linearGradient id="bg"><stop offset="0" stop-color="#0D1117"/><stop offset=".55" stop-color="#111827"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient></defs>
   <style>
     .dot {{ animation: settle 1.8s cubic-bezier(.2, .8, .2, 1) backwards; }}
