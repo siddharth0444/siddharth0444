@@ -7,6 +7,8 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
+# One entry per stop, left to right: (year, title, detail, colour). The last stop is drawn as "now",
+# with a hollow centre and a steady pulse. Keep it to four stops: STEP spaces them across the 840 px width.
 STOPS = [
     ("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
     ("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
