@@ -1,0 +1,2 @@
+# The README images are drawn by scripts/, so collapse them in diffs and leave them out of language stats
+assets/*.svg linguist-generated=true
