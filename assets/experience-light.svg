@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 170" width="840" height="170" role="img" aria-label="Experience timeline, 2023 to now" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Experience timeline, 2023 to now</title>
   <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="105" y1="0" x2="735" y2="0"><stop offset="0.000" stop-color="#F472B6"/><stop offset="0.333" stop-color="#38BDF8"/><stop offset="0.667" stop-color="#34D399"/><stop offset="1.000" stop-color="#FBBF24"/></linearGradient></defs>
   <style>
     .ring, .beat { opacity: 0; transform-box: fill-box; transform-origin: center; }
