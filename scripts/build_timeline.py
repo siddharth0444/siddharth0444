@@ -67,7 +67,9 @@ def build(name: str) -> str:
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     for name in THEMES:
-        (ASSETS / f"experience-{name}.svg").write_text(build(name), encoding="utf-8")
+        out = ASSETS / f"experience-{name}.svg"
+        out.write_text(build(name), encoding="utf-8")
+        print(f"wrote {out.relative_to(ASSETS.parent)}")
 
 
 if __name__ == "__main__":

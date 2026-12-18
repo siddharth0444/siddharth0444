@@ -79,6 +79,7 @@ def build() -> str:
 def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(OUT.parent.parent)}")
 
 
 if __name__ == "__main__":
