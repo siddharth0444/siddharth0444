@@ -23,7 +23,8 @@ WIDTH, HEIGHT, LINE_Y, STEP = 840, 170, 62, 210
 LOOP = 7  # seconds for the light to travel the line once
 
 
-def build(theme: dict[str, str]) -> str:
+def build(name: str) -> str:
+    theme = THEMES[name]
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
@@ -36,7 +37,7 @@ def build(theme: dict[str, str]) -> str:
   <g text-anchor="middle">
     <circle class="{'beat' if now else 'ring'}" cx="{x}" cy="{LINE_Y}" r="9" fill="none" stroke="{color}" stroke-width="2" style="animation-delay:{0 if now else delay:.2f}s"/>
     <circle cx="{x}" cy="{LINE_Y}" r="9" fill="{core}" stroke="{color}" stroke-width="3"/>
-    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if theme is THEMES['dark'] else theme['text']}">{year}</text>
+    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if name == 'dark' else theme['text']}">{year}</text>
     <text x="{x}" y="108" font-size="19" font-weight="600" fill="{theme['text']}">{title}</text>
     <text x="{x}" y="133" font-size="16" fill="{theme['muted']}">{detail}</text>
   </g>""")
@@ -65,5 +66,5 @@ def build(theme: dict[str, str]) -> str:
 
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
-    for name, theme in THEMES.items():
-        (ASSETS / f"experience-{name}.svg").write_text(build(theme), encoding="utf-8")
+    for name in THEMES:
+        (ASSETS / f"experience-{name}.svg").write_text(build(name), encoding="utf-8")
