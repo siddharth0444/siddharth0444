@@ -7,6 +7,8 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
+# One entry per stop, left to right: (year, title, detail, colour). The last stop is drawn as "now",
+# with a hollow centre and a steady pulse. Keep it to four stops: STEP spaces them across the 840 px width.
 STOPS = [
     ("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
     ("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
@@ -23,7 +25,8 @@ WIDTH, HEIGHT, LINE_Y, STEP = 840, 170, 62, 210
 LOOP = 7  # seconds for the light to travel the line once
 
 
-def build(theme):
+def build(name: str) -> str:
+    theme = THEMES[name]
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
@@ -36,7 +39,7 @@ def build(theme):
   <g text-anchor="middle">
     <circle class="{'beat' if now else 'ring'}" cx="{x}" cy="{LINE_Y}" r="9" fill="none" stroke="{color}" stroke-width="2" style="animation-delay:{0 if now else delay:.2f}s"/>
     <circle cx="{x}" cy="{LINE_Y}" r="9" fill="{core}" stroke="{color}" stroke-width="3"/>
-    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if theme is THEMES['dark'] else theme['text']}">{year}</text>
+    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if name == 'dark' else theme['text']}">{year}</text>
     <text x="{x}" y="108" font-size="19" font-weight="600" fill="{theme['text']}">{title}</text>
     <text x="{x}" y="133" font-size="16" fill="{theme['muted']}">{detail}</text>
   </g>""")
@@ -45,6 +48,7 @@ def build(theme):
         f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{s[3]}"/>' for i, s in enumerate(STOPS)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Experience timeline, 2023 to now" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Experience timeline, 2023 to now</title>
   <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="{first}" y1="0" x2="{last}" y2="0">{gradient}</linearGradient></defs>
   <style>
     .ring, .beat {{ opacity: 0; transform-box: fill-box; transform-origin: center; }}
@@ -63,7 +67,13 @@ def build(theme):
 """
 
 
-if __name__ == "__main__":
+def main() -> None:
     ASSETS.mkdir(exist_ok=True)
-    for name, theme in THEMES.items():
-        (ASSETS / f"experience-{name}.svg").write_text(build(theme), encoding="utf-8")
+    for name in THEMES:
+        out = ASSETS / f"experience-{name}.svg"
+        out.write_text(build(name), encoding="utf-8")
+        print(f"wrote {out.relative_to(ASSETS.parent)}")
+
+
+if __name__ == "__main__":
+    main()

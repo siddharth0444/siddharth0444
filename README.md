@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/banner.svg" alt="Siddharth Rajak — Data Science · Machine Learning" width="100%" />
 
@@ -17,7 +19,7 @@
 <img src="https://komarev.com/ghpvc/?username=siddharth0444&label=Profile%20views&color=0EA5E9&style=flat-square" alt="Profile views" />
 
 <p>
-  <a href="#about-me">About</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#experience">Experience</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#certifications">Certifications</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#technical-skills">Skills</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#github-statistics">Stats</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#connect-with-me">Contact</a>
+  <a href="#highlights">Projects</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#about-me">About</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#experience">Experience</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#certifications">Certifications</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#technical-skills">Skills</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#github-statistics">Stats</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#connect-with-me">Contact</a>
 </p>
 
 </div>
@@ -26,6 +28,7 @@
 
 I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end to end: cleaning and exploring data, training and comparing models, and putting the results behind an API or an interactive app that people can actually use.
 
+<a id="highlights"></a>
 **Highlights**
 
 | Project | Result |
@@ -158,7 +161,7 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <div align="center">
 
-I'm looking for Data Science , Machine Learning , AI Engineering roles where I can work on real data problems. If you're hiring, or would like to collaborate on projects, I'd be glad to hear from you.
+I'm looking for Data Science, Machine Learning and AI Engineering roles where I can work on real data problems. If you're hiring, or would like to collaborate on projects, I'd be glad to hear from you.
 
 <br /><br />
 

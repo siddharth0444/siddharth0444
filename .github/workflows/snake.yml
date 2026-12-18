@@ -11,9 +11,15 @@ on:
 permissions:
   contents: write
 
+# Only one run publishes to the output branch at a time
+concurrency:
+  group: snake
+  cancel-in-progress: false
+
 jobs:
   draw:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: Platane/snk@v3
         with:

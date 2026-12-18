@@ -4,18 +4,25 @@ name: Check README images
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'assets/**']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
+  workflow_dispatch:
   pull_request:
-    paths: ['scripts/**', 'assets/**']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
+
+permissions:
+  contents: read
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Lint the scripts
+        run: pipx run ruff check scripts
       - run: python scripts/build_banner.py
       - run: python scripts/build_timeline.py
       - name: Fail if the images are out of date

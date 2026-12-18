@@ -6,13 +6,17 @@ on:
     - cron: '0 6 * * 1'
   workflow_dispatch:
   pull_request:
-    paths: ['README.md']
+    paths: ['README.md', '.github/workflows/links.yml']
+
+permissions:
+  contents: read
 
 jobs:
   links:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn refuses automated requests and Streamlit sends them through a login redirect.

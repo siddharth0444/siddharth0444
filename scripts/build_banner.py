@@ -12,15 +12,16 @@ WIDTH, HEIGHT = 840, 190
 LEFT, RIGHT, TOP, BOTTOM = 470, 800, 34, 150  # plot area
 COLORS = ["#38BDF8", "#F472B6", "#34D399", "#FBBF24", "#A78BFA"]
 COUNT = 34
+SEED = 4  # fixed so every run draws the same banner
 
 
-def sample(rng):
+def sample(rng: random.Random) -> list[tuple[float, float]]:
     """Noisy points around an upward trend, with x and y from 0 to 1."""
     xs = [(i + 0.2 + rng.random() * 0.6) / COUNT for i in range(COUNT)]
     return [(x, 0.5 + 0.7 * (x - 0.5) + 0.2 * (rng.random() + rng.random() - 1)) for x in xs]
 
 
-def fit(points):
+def fit(points: list[tuple[float, float]]) -> tuple[float, float, float]:
     """Ordinary least squares: intercept, slope and R squared."""
     mx = sum(x for x, _ in points) / len(points)
     my = sum(y for _, y in points) / len(points)
@@ -31,16 +32,16 @@ def fit(points):
     return my - slope * mx, slope, sxy**2 / (sxx * syy)
 
 
-def px(x):
+def px(x: float) -> float:
     return LEFT + x * (RIGHT - LEFT)
 
 
-def py(y):
+def py(y: float) -> float:
     return BOTTOM - y * (BOTTOM - TOP)
 
 
-def build():
-    rng = random.Random(4)
+def build() -> str:
+    rng = random.Random(SEED)
     points = sample(rng)
     intercept, slope, r2 = fit(points)
 
@@ -55,6 +56,7 @@ def build():
 
     line = f"M{px(0):.1f} {py(intercept):.1f}L{px(1):.1f} {py(intercept + slope):.1f}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Siddharth Rajak, Data Science and Machine Learning" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Siddharth Rajak, Data Science and Machine Learning</title>
   <defs><linearGradient id="bg"><stop offset="0" stop-color="#0D1117"/><stop offset=".55" stop-color="#111827"/><stop offset="1" stop-color="#1E1B4B"/></linearGradient></defs>
   <style>
     .dot {{ animation: settle 1.8s cubic-bezier(.2, .8, .2, 1) backwards; }}
@@ -75,6 +77,11 @@ def build():
 """
 
 
-if __name__ == "__main__":
+def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(OUT.parent.parent)}")
+
+
+if __name__ == "__main__":
+    main()
