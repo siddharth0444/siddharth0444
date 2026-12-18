@@ -15,13 +15,13 @@ COUNT = 34
 SEED = 4  # fixed so every run draws the same banner
 
 
-def sample(rng):
+def sample(rng: random.Random) -> list[tuple[float, float]]:
     """Noisy points around an upward trend, with x and y from 0 to 1."""
     xs = [(i + 0.2 + rng.random() * 0.6) / COUNT for i in range(COUNT)]
     return [(x, 0.5 + 0.7 * (x - 0.5) + 0.2 * (rng.random() + rng.random() - 1)) for x in xs]
 
 
-def fit(points):
+def fit(points: list[tuple[float, float]]) -> tuple[float, float, float]:
     """Ordinary least squares: intercept, slope and R squared."""
     mx = sum(x for x, _ in points) / len(points)
     my = sum(y for _, y in points) / len(points)
@@ -32,15 +32,15 @@ def fit(points):
     return my - slope * mx, slope, sxy**2 / (sxx * syy)
 
 
-def px(x):
+def px(x: float) -> float:
     return LEFT + x * (RIGHT - LEFT)
 
 
-def py(y):
+def py(y: float) -> float:
     return BOTTOM - y * (BOTTOM - TOP)
 
 
-def build():
+def build() -> str:
     rng = random.Random(SEED)
     points = sample(rng)
     intercept, slope, r2 = fit(points)
