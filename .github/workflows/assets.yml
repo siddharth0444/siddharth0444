@@ -4,9 +4,9 @@ name: Check README images
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'assets/**']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml']
   pull_request:
-    paths: ['scripts/**', 'assets/**']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml']
 
 jobs:
   check:
@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Lint the scripts
+        run: pipx run ruff check scripts
       - run: python scripts/build_banner.py
       - run: python scripts/build_timeline.py
       - name: Fail if the images are out of date
