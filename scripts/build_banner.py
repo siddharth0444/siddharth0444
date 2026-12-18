@@ -76,6 +76,10 @@ def build() -> str:
 """
 
 
-if __name__ == "__main__":
+def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -64,7 +64,11 @@ def build(name: str) -> str:
 """
 
 
-if __name__ == "__main__":
+def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     for name in THEMES:
         (ASSETS / f"experience-{name}.svg").write_text(build(name), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
