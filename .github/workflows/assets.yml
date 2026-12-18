@@ -4,9 +4,9 @@ name: Check README images
 on:
   push:
     branches: [main]
-    paths: ['scripts/**', 'assets/**', 'pyproject.toml']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
   pull_request:
-    paths: ['scripts/**', 'assets/**', 'pyproject.toml']
+    paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
 
 jobs:
   check:
