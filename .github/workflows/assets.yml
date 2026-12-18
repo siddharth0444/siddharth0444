@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
+  workflow_dispatch:
   pull_request:
     paths: ['scripts/**', 'assets/**', 'pyproject.toml', '.github/workflows/assets.yml']
 
