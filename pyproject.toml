@@ -1,0 +1,9 @@
+# Settings for the scripts in scripts/; this repo is not a Python package
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# The SVG templates are long single lines inside strings; wrapping them would change the images
+ignore = ["E501"]
