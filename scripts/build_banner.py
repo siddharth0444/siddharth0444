@@ -12,6 +12,7 @@ WIDTH, HEIGHT = 840, 190
 LEFT, RIGHT, TOP, BOTTOM = 470, 800, 34, 150  # plot area
 COLORS = ["#38BDF8", "#F472B6", "#34D399", "#FBBF24", "#A78BFA"]
 COUNT = 34
+SEED = 4  # fixed so every run draws the same banner
 
 
 def sample(rng):
@@ -40,7 +41,7 @@ def py(y):
 
 
 def build():
-    rng = random.Random(4)
+    rng = random.Random(SEED)
     points = sample(rng)
     intercept, slope, r2 = fit(points)
 
