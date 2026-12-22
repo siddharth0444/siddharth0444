@@ -23,6 +23,11 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(images)
         self.assertEqual([image for image in images if " alt=" not in image], [])
 
+    def test_images_from_this_repo_exist(self):
+        paths = re.findall(r"siddharth0444/siddharth0444/main/([^\"\s]+)", README)
+        self.assertTrue(paths)
+        self.assertEqual([path for path in paths if not (ROOT / path).is_file()], [])
+
 
 if __name__ == "__main__":
     unittest.main()
