@@ -17,6 +17,12 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(links)
         self.assertEqual(links - anchors, set())
 
+    def test_every_image_has_alt_text(self):
+        # An empty alt is allowed: it marks an image as decoration
+        images = re.findall(r"<img [^>]*>", README)
+        self.assertTrue(images)
+        self.assertEqual([image for image in images if " alt=" not in image], [])
+
 
 if __name__ == "__main__":
     unittest.main()
