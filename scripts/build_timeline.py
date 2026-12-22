@@ -23,6 +23,7 @@ THEMES = {
 
 WIDTH, HEIGHT, LINE_Y = 840, 170, 62
 STEP = WIDTH // len(STOPS)  # space between stops
+LABEL = f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}"
 LOOP = 7  # seconds for the light to travel the line once
 
 
@@ -48,8 +49,8 @@ def build(name: str) -> str:
     gradient = "".join(
         f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{s[3]}"/>' for i, s in enumerate(STOPS)
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="Experience timeline, 2023 to now" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title>Experience timeline, 2023 to now</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="{LABEL}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>{LABEL}</title>
   <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="{first}" y1="0" x2="{last}" y2="0">{gradient}</linearGradient></defs>
   <style>
     .ring, .beat {{ opacity: 0; transform-box: fill-box; transform-origin: center; }}
