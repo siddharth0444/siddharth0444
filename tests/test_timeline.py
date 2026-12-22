@@ -20,6 +20,12 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(len(xs), len(timeline.STOPS))
         self.assertAlmostEqual(xs[0], timeline.WIDTH - xs[-1], delta=len(timeline.STOPS))
 
+    def test_committed_images_are_up_to_date(self):
+        for theme in timeline.THEMES:
+            with self.subTest(theme=theme):
+                committed = (timeline.ASSETS / f"experience-{theme}.svg").read_text(encoding="utf-8")
+                self.assertEqual(committed, timeline.build(theme))
+
 
 if __name__ == "__main__":
     unittest.main()
