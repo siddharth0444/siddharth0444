@@ -3,6 +3,7 @@
 Run: python3 scripts/build_timeline.py
 """
 
+from html import escape
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
@@ -23,7 +24,7 @@ THEMES = {
 
 WIDTH, HEIGHT, LINE_Y = 840, 170, 62
 STEP = WIDTH // len(STOPS)  # space between stops
-LABEL = f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}"
+LABEL = escape(f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}")
 LOOP = 7  # seconds for the light to travel the line once
 
 
@@ -41,9 +42,9 @@ def build(name: str) -> str:
   <g text-anchor="middle">
     <circle class="{'beat' if now else 'ring'}" cx="{x}" cy="{LINE_Y}" r="9" fill="none" stroke="{color}" stroke-width="2" style="animation-delay:{0 if now else delay:.2f}s"/>
     <circle cx="{x}" cy="{LINE_Y}" r="9" fill="{core}" stroke="{color}" stroke-width="3"/>
-    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if name == 'dark' else theme['text']}">{year}</text>
-    <text x="{x}" y="108" font-size="19" font-weight="600" fill="{theme['text']}">{title}</text>
-    <text x="{x}" y="133" font-size="16" fill="{theme['muted']}">{detail}</text>
+    <text x="{x}" y="32" font-size="17" font-weight="700" fill="{color if name == 'dark' else theme['text']}">{escape(year)}</text>
+    <text x="{x}" y="108" font-size="19" font-weight="600" fill="{theme['text']}">{escape(title)}</text>
+    <text x="{x}" y="133" font-size="16" fill="{theme['muted']}">{escape(detail)}</text>
   </g>""")
 
     gradient = "".join(
