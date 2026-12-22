@@ -41,6 +41,9 @@ class ImageTest(unittest.TestCase):
         dots = [e for e in root.iter("{http://www.w3.org/2000/svg}circle") if e.get("class") == "dot"]
         self.assertEqual(len(dots), banner.COUNT)
 
+    def test_committed_image_is_up_to_date(self):
+        self.assertEqual(banner.OUT.read_text(encoding="utf-8"), banner.build())
+
 
 if __name__ == "__main__":
     unittest.main()
