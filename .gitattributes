@@ -1,2 +1,5 @@
+# Same line endings on every system, so images redrawn on Windows still match
+* text=auto eol=lf
+
 # The README images are drawn by scripts/, so collapse them in diffs and leave them out of language stats
 assets/*.svg linguist-generated=true
