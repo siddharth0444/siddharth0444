@@ -15,6 +15,11 @@ class TimelineTest(unittest.TestCase):
                 texts = [e.text for e in ET.fromstring(timeline.build(theme)).iter(f"{SVG}text")]
                 self.assertEqual(texts, [text for stop in timeline.STOPS for text in stop[:3]])
 
+    def test_stops_are_centred_in_the_image(self):
+        xs = sorted({float(e.get("x")) for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")})
+        self.assertEqual(len(xs), len(timeline.STOPS))
+        self.assertAlmostEqual(xs[0], timeline.WIDTH - xs[-1], delta=len(timeline.STOPS))
+
 
 if __name__ == "__main__":
     unittest.main()
