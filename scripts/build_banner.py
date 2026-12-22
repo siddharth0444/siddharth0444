@@ -4,6 +4,7 @@ Run: python3 scripts/build_banner.py
 """
 
 import random
+from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "banner.svg"
@@ -57,7 +58,7 @@ def build() -> str:
             f'style="--x:{dx:.0f}px;--y:{dy:.0f}px;animation-delay:{0.3 + rng.random() * 0.4:.2f}s"/>'
         )
 
-    label = f"{NAME}, {' and '.join(FIELDS)}"
+    label = escape(f"{NAME}, {' and '.join(FIELDS)}")
     line = f"M{px(0):.1f} {py(intercept):.1f}L{px(1):.1f} {py(intercept + slope):.1f}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="{label}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title>{label}</title>
@@ -75,8 +76,8 @@ def build() -> str:
   {''.join(dots)}
   <path class="line" pathLength="1" d="{line}" fill="none" stroke="#E6EDF3" stroke-width="2.5"/>
   <text class="r2" x="{RIGHT}" y="172" text-anchor="end" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#94A3B8">R² = {r2:.2f}</text>
-  <text x="40" y="98" font-size="46" font-weight="700" fill="#E6EDF3">{NAME}</text>
-  <text x="42" y="132" font-size="19" fill="#94A3B8">{' · '.join(FIELDS)}</text>
+  <text x="40" y="98" font-size="46" font-weight="700" fill="#E6EDF3">{escape(NAME)}</text>
+  <text x="42" y="132" font-size="19" fill="#94A3B8">{escape(' · '.join(FIELDS))}</text>
 </svg>
 """
 
