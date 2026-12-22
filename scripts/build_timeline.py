@@ -8,7 +8,7 @@ from pathlib import Path
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 # One entry per stop, left to right: (year, title, detail, colour). The last stop is drawn as "now",
-# with a hollow centre and a steady pulse. Keep it to four stops: STEP spaces them across the 840 px width.
+# with a hollow centre and a steady pulse.
 STOPS = [
     ("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
     ("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
@@ -21,7 +21,8 @@ THEMES = {
     "light": {"text": "#1F2328", "muted": "#59636E", "line": "#D1D9E0", "page": "#FFFFFF"},
 }
 
-WIDTH, HEIGHT, LINE_Y, STEP = 840, 170, 62, 210
+WIDTH, HEIGHT, LINE_Y = 840, 170, 62
+STEP = WIDTH // len(STOPS)  # space between stops
 LOOP = 7  # seconds for the light to travel the line once
 
 
