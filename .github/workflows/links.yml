@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces a check that is still running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   links:
     runs-on: ubuntu-latest

@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# A newer push replaces a check that is still running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-24.04  # newer images don't offer Python 3.9
