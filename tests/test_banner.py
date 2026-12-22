@@ -27,6 +27,12 @@ class SampleTest(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(len(first), banner.COUNT)
 
+    def test_points_stay_inside_the_banner(self):
+        for seed in range(50):
+            for x, y in banner.sample(random.Random(seed)):
+                self.assertTrue(banner.LEFT <= banner.px(x) <= banner.RIGHT)
+                self.assertTrue(0 < banner.py(y) < banner.HEIGHT)
+
 
 if __name__ == "__main__":
     unittest.main()
