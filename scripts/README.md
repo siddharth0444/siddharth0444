@@ -24,10 +24,13 @@ The `Check README images` workflow runs on every change to `scripts/`, `assets/`
 2. runs both scripts,
 3. fails if the images it drew differ from the committed ones.
 
-Run the same lint locally before pushing:
+The `Run the tests` workflow runs the tests in `tests/` when the README, the scripts, the images or the tests change. They cover the least-squares fit, the drawn images, reduced motion, and the README's menu links, alt text and images.
+
+Run the same checks locally before pushing:
 
 ```bash
-ruff check scripts
+ruff check scripts tests
+python3 -m unittest discover tests
 ```
 
 The scripts need Python 3.9 or newer and nothing outside the standard library.
