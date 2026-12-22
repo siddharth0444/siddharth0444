@@ -2,6 +2,7 @@
 
 import random
 import unittest
+import xml.etree.ElementTree as ET
 
 from scripts import build_banner as banner
 
@@ -32,6 +33,13 @@ class SampleTest(unittest.TestCase):
             for x, y in banner.sample(random.Random(seed)):
                 self.assertTrue(banner.LEFT <= banner.px(x) <= banner.RIGHT)
                 self.assertTrue(0 < banner.py(y) < banner.HEIGHT)
+
+
+class ImageTest(unittest.TestCase):
+    def test_is_valid_svg_with_every_dot(self):
+        root = ET.fromstring(banner.build())
+        dots = [e for e in root.iter("{http://www.w3.org/2000/svg}circle") if e.get("class") == "dot"]
+        self.assertEqual(len(dots), banner.COUNT)
 
 
 if __name__ == "__main__":
