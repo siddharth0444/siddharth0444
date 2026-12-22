@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn refuses automated requests and Streamlit sends them through a login redirect.
