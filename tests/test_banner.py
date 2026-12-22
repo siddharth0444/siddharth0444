@@ -1,5 +1,6 @@
 """Tests for the README banner. Run from the repository root: python3 -m unittest discover tests"""
 
+import random
 import unittest
 
 from scripts import build_banner as banner
@@ -18,6 +19,13 @@ class FitTest(unittest.TestCase):
         self.assertAlmostEqual(intercept, 5 / 6)
         self.assertAlmostEqual(slope, 1 / 2)
         self.assertAlmostEqual(r2, 3 / 4)
+
+
+class SampleTest(unittest.TestCase):
+    def test_same_seed_gives_the_same_points(self):
+        first, second = (banner.sample(random.Random(banner.SEED)) for _ in range(2))
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), banner.COUNT)
 
 
 if __name__ == "__main__":
