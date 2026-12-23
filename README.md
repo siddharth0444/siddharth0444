@@ -33,7 +33,7 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 | Project | Result |
 | :-- | :-- |
-| [Credit Risk Scorer](https://github.com/siddharth0444/credit-risk-scorer) | ROC-AUC **0.780** on 30k customers; cost-based threshold cuts expected loss by **27%** · [live app](https://credit-risk-scorer-h3p79hjdzkyvnondvpcp95.streamlit.app/) |
+| [Credit Risk Scorer](https://github.com/siddharth0444/credit-risk-scorer) | ROC-AUC **0.780** on 30k customers; cost-based threshold cuts expected loss by **27%** · [live app](https://siddharth0444.github.io/credit-risk-scorer/) |
 | [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis) | Lockdown cut NO₂ by **~39%** and PM2.5 by **~33%**, estimated with difference-in-differences across 26 cities |
 | [Deckhand](https://github.com/siddharth0444/deckhand) | AI agent: chat from an iPhone and Claude does the work on your Mac, with human approval for risky steps · TypeScript, React Native, Electron |
 | [SupportIQ](https://github.com/siddharth0444/supportiq-customer-support-intelligence) | Ticket intent, sentiment and priority served through FastAPI and a Streamlit dashboard · MVP in development |
