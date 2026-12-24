@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts import build_banner
+from scripts import build_banner, build_timeline
 
 ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -34,6 +34,14 @@ class ReadmeTest(unittest.TestCase):
         alt = re.search(r'assets/banner\.svg" alt="([^"]+)"', README).group(1)
         for text in (build_banner.NAME, *build_banner.FIELDS):
             self.assertIn(text, alt)
+
+    def test_timeline_alt_text_covers_every_stop(self):
+        alt = re.search(r'assets/experience-light\.svg" alt="([^"]+)"', README).group(1).lower()
+        for year, title, detail, _ in build_timeline.STOPS[:-1]:
+            role, company = detail.split(" · ")
+            self.assertIn(f"{title} {role} at {company} in {year}".lower(), alt)
+        year, title, *_ = build_timeline.STOPS[-1]
+        self.assertIn(f"{title} {year}".lower(), alt)
 
 
 if __name__ == "__main__":
