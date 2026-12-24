@@ -59,6 +59,9 @@ class ReadmeTest(unittest.TestCase):
                 with self.subTest(row=row):
                     self.assertEqual(row.count("|"), header.count("|"))
 
+    def test_links_and_images_use_https(self):
+        self.assertEqual(re.findall(r"http://[^\s\")]+", README), [])
+
 
 if __name__ == "__main__":
     unittest.main()
