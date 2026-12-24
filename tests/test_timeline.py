@@ -31,6 +31,11 @@ class TimelineTest(unittest.TestCase):
         with mock.patch.object(timeline, "STOPS", timeline.STOPS[:1]), self.assertRaises(ValueError):
             timeline.build("dark")
 
+    def test_stops_run_from_oldest_to_now(self):
+        *years, last = [stop[0] for stop in timeline.STOPS]
+        self.assertEqual(years, sorted(years))
+        self.assertEqual(last, "Now")
+
 
 if __name__ == "__main__":
     unittest.main()
