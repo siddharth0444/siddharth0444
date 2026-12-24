@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-24.04  # newer images don't offer Python 3.9
     timeout-minutes: 5
     strategy:
+      fail-fast: false  # show the result on both versions even if one fails
       matrix:
         # The oldest version the scripts support, and a current one
         python-version: ['3.9', '3.14']
