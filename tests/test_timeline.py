@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 from unittest import mock
 
 from scripts import build_timeline as timeline
+from tests.contrast import contrast
 
 SVG = "{http://www.w3.org/2000/svg}"
 
@@ -35,6 +36,13 @@ class TimelineTest(unittest.TestCase):
         *years, last = [stop[0] for stop in timeline.STOPS]
         self.assertEqual(years, sorted(years))
         self.assertEqual(last, "Now")
+
+    def test_text_is_readable_on_the_page(self):
+        self.assertAlmostEqual(contrast("#000000", "#FFFFFF"), 21)
+        for name, theme in timeline.THEMES.items():
+            for text in ET.fromstring(timeline.build(name)).iter(f"{SVG}text"):
+                with self.subTest(theme=name, text=text.text):
+                    self.assertGreaterEqual(contrast(text.get("fill"), theme["page"]), 4.5)
 
 
 if __name__ == "__main__":
