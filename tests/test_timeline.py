@@ -44,6 +44,12 @@ class TimelineTest(unittest.TestCase):
                 with self.subTest(theme=name, text=text.text):
                     self.assertGreaterEqual(contrast(text.get("fill"), theme["page"]), 4.5)
 
+    def test_text_with_special_characters_stays_valid(self):
+        stops = [("2023", "R&D", "Intern <remote>", "#F472B6"), *timeline.STOPS[1:]]
+        with mock.patch.object(timeline, "STOPS", stops):
+            texts = [e.text for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")]
+        self.assertEqual(texts[:3], ["2023", "R&D", "Intern <remote>"])
+
 
 if __name__ == "__main__":
     unittest.main()
