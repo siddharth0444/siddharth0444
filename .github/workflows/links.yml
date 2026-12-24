@@ -1,7 +1,10 @@
 name: Check README links
 
-# Catches dead project, demo and certificate links once a week
+# Catches dead project, demo and certificate links when the README changes and once a week
 on:
+  push:
+    branches: [main]
+    paths: ['README.md', '.github/workflows/links.yml']
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
