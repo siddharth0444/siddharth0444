@@ -4,6 +4,8 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from scripts import build_banner, build_timeline
+
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 IMAGES = sorted(ASSETS.glob("*.svg"))
 SVG = "{http://www.w3.org/2000/svg}"
@@ -32,6 +34,10 @@ class ImagesTest(unittest.TestCase):
             with self.subTest(image=path.name):
                 root = ET.parse(path).getroot()
                 self.assertEqual(root.get("viewBox"), f"0 0 {root.get('width')} {root.get('height')}")
+
+    def test_every_image_is_drawn_by_a_script(self):
+        drawn = {build_banner.OUT.name} | {f"experience-{theme}.svg" for theme in build_timeline.THEMES}
+        self.assertEqual({path.name for path in ASSETS.iterdir() if path.name != ".DS_Store"}, drawn)
 
 
 if __name__ == "__main__":
