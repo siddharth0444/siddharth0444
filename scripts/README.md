@@ -24,7 +24,11 @@ The `Check README images` workflow runs on every change to `scripts/`, `assets/`
 2. runs both scripts,
 3. fails if the images it drew differ from the committed ones.
 
-The `Run the tests` workflow runs the tests in `tests/` when the README, the scripts, the images or the tests change. They cover the least-squares fit, the drawn images, reduced motion, and the README's menu links, alt text and images.
+The `Run the tests` workflow runs the tests in `tests/` when the README, the scripts, the images or the tests change. They cover:
+
+- **the scripts**: the least-squares fit, the timeline's order, and text with characters like `&`,
+- **the images**: up to date, readable contrast, screen reader labels, reduced motion, and nothing loaded from outside,
+- **the README**: menu links, alt text, tables, dark versions, https links, and certifications from newest to oldest.
 
 Run the same checks locally before pushing:
 
