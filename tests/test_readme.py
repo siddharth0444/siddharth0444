@@ -2,6 +2,7 @@
 
 import re
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 from scripts import build_banner, build_timeline
@@ -42,6 +43,12 @@ class ReadmeTest(unittest.TestCase):
             self.assertIn(f"{title} {role} at {company} in {year}".lower(), alt)
         year, title, *_ = build_timeline.STOPS[-1]
         self.assertIn(f"{title} {year}".lower(), alt)
+
+    def test_certifications_run_from_newest_to_oldest(self):
+        section = README.partition("## Certifications")[2].partition("\n## ")[0]
+        dates = [datetime.strptime(d, "%b %Y") for d in re.findall(r"\| (\w{3} \d{4}) \|$", section, re.MULTILINE)]
+        self.assertTrue(dates)
+        self.assertEqual(dates, sorted(dates, reverse=True))
 
 
 if __name__ == "__main__":
