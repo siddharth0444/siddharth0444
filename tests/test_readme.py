@@ -4,6 +4,8 @@ import re
 import unittest
 from pathlib import Path
 
+from scripts import build_banner
+
 ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 
@@ -27,6 +29,11 @@ class ReadmeTest(unittest.TestCase):
         paths = re.findall(r"siddharth0444/siddharth0444/main/([^\"\s]+)", README)
         self.assertTrue(paths)
         self.assertEqual([path for path in paths if not (ROOT / path).is_file()], [])
+
+    def test_banner_alt_text_matches_the_banner(self):
+        alt = re.search(r'assets/banner\.svg" alt="([^"]+)"', README).group(1)
+        for text in (build_banner.NAME, *build_banner.FIELDS):
+            self.assertIn(text, alt)
 
 
 if __name__ == "__main__":
