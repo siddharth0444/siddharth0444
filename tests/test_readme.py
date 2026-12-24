@@ -62,6 +62,14 @@ class ReadmeTest(unittest.TestCase):
     def test_links_and_images_use_https(self):
         self.assertEqual(re.findall(r"http://[^\s\")]+", README), [])
 
+    def test_every_picture_has_a_dark_version_and_a_fallback(self):
+        pictures = re.findall(r"<picture>.*?</picture>", README, re.DOTALL)
+        self.assertTrue(pictures)
+        for picture in pictures:
+            with self.subTest(picture=picture):
+                self.assertIn('media="(prefers-color-scheme: dark)"', picture)
+                self.assertIn("<img ", picture)
+
 
 if __name__ == "__main__":
     unittest.main()
