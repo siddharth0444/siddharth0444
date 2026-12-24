@@ -19,6 +19,14 @@ class ImagesTest(unittest.TestCase):
                 self.assertTrue(root.get("aria-label"))
                 self.assertEqual(root.findtext(f"{SVG}title"), root.get("aria-label"))
 
+    def test_nothing_is_loaded_from_outside_the_image(self):
+        # GitHub blocks scripts and outside files in images, so either would be missing on the profile
+        for path in IMAGES:
+            with self.subTest(image=path.name):
+                text = path.read_text(encoding="utf-8")
+                for blocked in ("<script", "<image", "<foreignObject", "href=", "@import", "url(http"):
+                    self.assertNotIn(blocked, text)
+
 
 if __name__ == "__main__":
     unittest.main()
