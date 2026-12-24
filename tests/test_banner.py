@@ -1,10 +1,14 @@
 """Tests for the README banner. Run from the repository root: python3 -m unittest discover tests"""
 
 import random
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
 from scripts import build_banner as banner
+from tests.contrast import contrast
+
+SVG = "{http://www.w3.org/2000/svg}"
 
 
 class FitTest(unittest.TestCase):
@@ -43,11 +47,20 @@ class SampleTest(unittest.TestCase):
 class ImageTest(unittest.TestCase):
     def test_is_valid_svg_with_every_dot(self):
         root = ET.fromstring(banner.build())
-        dots = [e for e in root.iter("{http://www.w3.org/2000/svg}circle") if e.get("class") == "dot"]
+        dots = [e for e in root.iter(f"{SVG}circle") if e.get("class") == "dot"]
         self.assertEqual(len(dots), banner.COUNT)
 
     def test_committed_image_is_up_to_date(self):
         self.assertEqual(banner.OUT.read_text(encoding="utf-8"), banner.build())
+
+    def test_text_is_readable_on_every_part_of_the_background(self):
+        image = banner.build()
+        backgrounds = re.findall(r'stop-color="(#\w{6})"', image)
+        self.assertTrue(backgrounds)
+        for text in ET.fromstring(image).iter(f"{SVG}text"):
+            for background in backgrounds:
+                with self.subTest(text=text.text, background=background):
+                    self.assertGreaterEqual(contrast(text.get("fill"), background), 4.5)
 
 
 if __name__ == "__main__":
