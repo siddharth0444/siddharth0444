@@ -4,6 +4,7 @@ import random
 import re
 import unittest
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 from scripts import build_banner as banner
 from tests.contrast import contrast
@@ -61,6 +62,11 @@ class ImageTest(unittest.TestCase):
             for background in backgrounds:
                 with self.subTest(text=text.text, background=background):
                     self.assertGreaterEqual(contrast(text.get("fill"), background), 4.5)
+
+    def test_text_with_special_characters_stays_valid(self):
+        with mock.patch.object(banner, "NAME", "R&D <Lab>"):
+            root = ET.fromstring(banner.build())
+        self.assertIn("R&D <Lab>", [e.text for e in root.iter(f"{SVG}text")])
 
 
 if __name__ == "__main__":
