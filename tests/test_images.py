@@ -27,6 +27,12 @@ class ImagesTest(unittest.TestCase):
                 for blocked in ("<script", "<image", "<foreignObject", "href=", "@import", "url(http"):
                     self.assertNotIn(blocked, text)
 
+    def test_size_matches_the_view_box(self):
+        for path in IMAGES:
+            with self.subTest(image=path.name):
+                root = ET.parse(path).getroot()
+                self.assertEqual(root.get("viewBox"), f"0 0 {root.get('width')} {root.get('height')}")
+
 
 if __name__ == "__main__":
     unittest.main()
