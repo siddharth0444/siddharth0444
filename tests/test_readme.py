@@ -50,6 +50,15 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(dates)
         self.assertEqual(dates, sorted(dates, reverse=True))
 
+    def test_table_rows_have_as_many_cells_as_their_header(self):
+        tables = re.findall(r"(?:^\|.*\|\n)+", README, re.MULTILINE)
+        self.assertTrue(tables)
+        for table in tables:
+            header, *rows = table.splitlines()
+            for row in rows:
+                with self.subTest(row=row):
+                    self.assertEqual(row.count("|"), header.count("|"))
+
 
 if __name__ == "__main__":
     unittest.main()
