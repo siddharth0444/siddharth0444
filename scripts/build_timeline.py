@@ -29,6 +29,8 @@ LOOP = 7  # seconds for the light to travel the line once
 
 
 def build(name: str) -> str:
+    if len(STOPS) < 2:
+        raise ValueError("the timeline needs at least two stops to draw a line between")
     theme = THEMES[name]
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []

@@ -2,6 +2,7 @@
 
 import unittest
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 from scripts import build_timeline as timeline
 
@@ -25,6 +26,10 @@ class TimelineTest(unittest.TestCase):
             with self.subTest(theme=theme):
                 committed = (timeline.ASSETS / f"experience-{theme}.svg").read_text(encoding="utf-8")
                 self.assertEqual(committed, timeline.build(theme))
+
+    def test_refuses_a_timeline_with_one_stop(self):
+        with mock.patch.object(timeline, "STOPS", timeline.STOPS[:1]), self.assertRaises(ValueError):
+            timeline.build("dark")
 
 
 if __name__ == "__main__":
