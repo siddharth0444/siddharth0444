@@ -27,6 +27,8 @@ def sample(rng: random.Random) -> list[tuple[float, float]]:
 
 def fit(points: list[tuple[float, float]]) -> tuple[float, float, float]:
     """Ordinary least squares: intercept, slope and R squared."""
+    if len({x for x, _ in points}) < 2 or len({y for _, y in points}) < 2:
+        raise ValueError("a fit needs points with at least two different x and two different y values")
     mx = sum(x for x, _ in points) / len(points)
     my = sum(y for _, y in points) / len(points)
     sxx = sum((x - mx) ** 2 for x, _ in points)

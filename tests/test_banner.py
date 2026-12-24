@@ -21,6 +21,11 @@ class FitTest(unittest.TestCase):
         self.assertAlmostEqual(slope, 1 / 2)
         self.assertAlmostEqual(r2, 3 / 4)
 
+    def test_refuses_points_that_have_no_fit(self):
+        for points in ([], [(1, 1)], [(1, 1), (1, 2)], [(1, 1), (2, 1)]):
+            with self.subTest(points=points), self.assertRaises(ValueError):
+                banner.fit(points)
+
 
 class SampleTest(unittest.TestCase):
     def test_same_seed_gives_the_same_points(self):
