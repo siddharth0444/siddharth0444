@@ -124,6 +124,11 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(skills)
         self.assertEqual(len(skills), len(set(skills)))
 
+    def test_statistics_are_all_for_this_account(self):
+        users = re.findall(r"[?&]user(?:name)?=([^&\"]+)", README)
+        self.assertTrue(users)
+        self.assertEqual(set(users), {"siddharth0444"})
+
 
 if __name__ == "__main__":
     unittest.main()
