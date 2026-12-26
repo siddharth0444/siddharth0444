@@ -112,6 +112,12 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(re.findall(badge, top))
         self.assertEqual(re.findall(badge, top), re.findall(badge, bottom))
 
+    def test_email_badge_shows_the_address_it_opens(self):
+        opened = set(re.findall(r'href="mailto:([^"]+)"', README))
+        self.assertEqual(len(opened), 1)
+        self.assertEqual(set(re.findall(r'alt="Email: ([^"]+)"', README)), opened)
+        self.assertIn(f"Email-{opened.pop().replace('@', '%40')}-", README)
+
 
 if __name__ == "__main__":
     unittest.main()
