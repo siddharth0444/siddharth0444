@@ -100,6 +100,11 @@ class ReadmeTest(unittest.TestCase):
         checker.close()
         self.assertEqual((checker.wrong, checker.open), ([], []))
 
+    def test_anchors_are_unique(self):
+        anchors = re.findall(r'<a id="([^"]+)"', README)
+        self.assertTrue(anchors)
+        self.assertEqual(len(anchors), len(set(anchors)))
+
 
 if __name__ == "__main__":
     unittest.main()
