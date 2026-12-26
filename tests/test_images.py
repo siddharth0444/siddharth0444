@@ -48,6 +48,14 @@ class ImagesTest(unittest.TestCase):
                 self.assertEqual(len(ids), len(set(ids)))
                 self.assertEqual(set(re.findall(r"url\(#([^)]+)\)", text)), set(ids))
 
+    def test_every_animation_is_defined_and_used(self):
+        for path in IMAGES:
+            with self.subTest(image=path.name):
+                text = path.read_text(encoding="utf-8")
+                defined = set(re.findall(r"@keyframes (\w+)", text))
+                self.assertTrue(defined)
+                self.assertEqual(set(re.findall(r"animation: (\w+)", text)) - {"none"}, defined)
+
 
 if __name__ == "__main__":
     unittest.main()
