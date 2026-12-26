@@ -56,6 +56,14 @@ class ImagesTest(unittest.TestCase):
                 self.assertTrue(defined)
                 self.assertEqual(set(re.findall(r"animation: (\w+)", text)) - {"none"}, defined)
 
+    def test_text_is_placed_inside_the_image(self):
+        for path in IMAGES:
+            root = ET.parse(path).getroot()
+            for text in root.iter(f"{SVG}text"):
+                with self.subTest(image=path.name, text=text.text):
+                    self.assertTrue(0 < float(text.get("x")) < float(root.get("width")))
+                    self.assertTrue(0 < float(text.get("y")) < float(root.get("height")))
+
 
 if __name__ == "__main__":
     unittest.main()
