@@ -1,5 +1,6 @@
 """Tests for the Experience timeline. Run from the repository root: python3 -m unittest discover tests"""
 
+import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -70,6 +71,14 @@ class TimelineTest(unittest.TestCase):
                 timeline.main()
             written = {path.name: path.read_text(encoding="utf-8") for path in assets.iterdir()}
         self.assertEqual(written, {f"experience-{theme}.svg": timeline.build(theme) for theme in timeline.THEMES})
+
+    def test_stops_pulse_in_order_while_the_light_travels(self):
+        rings = [e for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}circle") if e.get("class") == "ring"]
+        delays = [float(re.search(r"animation-delay:([\d.]+)s", ring.get("style")).group(1)) for ring in rings]
+        self.assertEqual(len(delays), len(timeline.STOPS) - 1)
+        self.assertEqual(delays, sorted(set(delays)))
+        self.assertEqual(delays[0], 0)
+        self.assertLess(delays[-1], timeline.LOOP * timeline.TRAVEL)
 
 
 if __name__ == "__main__":
