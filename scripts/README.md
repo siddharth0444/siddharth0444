@@ -14,6 +14,8 @@ python3 scripts/build_banner.py
 python3 scripts/build_timeline.py
 ```
 
+To add a stop to the timeline, add a `Stop` to `STOPS` in `build_timeline.py`, keeping "Now" last. The spacing, the line's colours and the label adjust by themselves; update the timeline's alt text in the profile README to match.
+
 The output is the same every run, so `git diff` shows only what you changed. CI fails if the committed images don't match what the scripts draw.
 
 ## Checks
