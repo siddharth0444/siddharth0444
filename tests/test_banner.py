@@ -44,6 +44,11 @@ class SampleTest(unittest.TestCase):
                 self.assertTrue(banner.LEFT <= banner.px(x) <= banner.RIGHT)
                 self.assertTrue(0 < banner.py(y) < banner.HEIGHT)
 
+    def test_plot_area_maps_to_its_corners(self):
+        # SVG's y axis points down, so 0 is at the bottom
+        self.assertEqual((banner.px(0), banner.py(0)), (banner.LEFT, banner.BOTTOM))
+        self.assertEqual((banner.px(1), banner.py(1)), (banner.RIGHT, banner.TOP))
+
 
 class ImageTest(unittest.TestCase):
     def test_is_valid_svg_with_every_dot(self):
