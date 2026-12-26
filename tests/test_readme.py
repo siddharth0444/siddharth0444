@@ -118,6 +118,12 @@ class ReadmeTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r'alt="Email: ([^"]+)"', README)), opened)
         self.assertIn(f"Email-{opened.pop().replace('@', '%40')}-", README)
 
+    def test_no_skill_is_listed_twice(self):
+        section = README.partition("## Technical Skills")[2].partition("\n## ")[0]
+        skills = re.findall(r'alt="([^"]+)"', section)
+        self.assertTrue(skills)
+        self.assertEqual(len(skills), len(set(skills)))
+
 
 if __name__ == "__main__":
     unittest.main()
