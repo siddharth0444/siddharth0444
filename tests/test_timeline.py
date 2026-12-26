@@ -88,6 +88,11 @@ class TimelineTest(unittest.TestCase):
                 hollow = [e.get("stroke") for e in circles if e.get("fill") == theme["page"]]
                 self.assertEqual(hollow, [timeline.STOPS[-1].color])
 
+    def test_line_takes_the_colour_of_every_stop_in_order(self):
+        gradient = list(ET.fromstring(timeline.build("dark")).iter(f"{SVG}stop"))
+        self.assertEqual([e.get("stop-color") for e in gradient], [stop.color for stop in timeline.STOPS])
+        self.assertEqual((float(gradient[0].get("offset")), float(gradient[-1].get("offset"))), (0, 1))
+
 
 if __name__ == "__main__":
     unittest.main()
