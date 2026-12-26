@@ -33,7 +33,7 @@ class TimelineTest(unittest.TestCase):
             timeline.build("dark")
 
     def test_stops_run_from_oldest_to_now(self):
-        *years, last = [stop[0] for stop in timeline.STOPS]
+        *years, last = [stop.year for stop in timeline.STOPS]
         self.assertEqual(years, sorted(years))
         self.assertEqual(last, "Now")
 
@@ -45,7 +45,7 @@ class TimelineTest(unittest.TestCase):
                     self.assertGreaterEqual(contrast(text.get("fill"), theme["page"]), 4.5)
 
     def test_text_with_special_characters_stays_valid(self):
-        stops = [("2023", "R&D", "Intern <remote>", "#F472B6"), *timeline.STOPS[1:]]
+        stops = [timeline.Stop("2023", "R&D", "Intern <remote>", "#F472B6"), *timeline.STOPS[1:]]
         with mock.patch.object(timeline, "STOPS", stops):
             texts = [e.text for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")]
         self.assertEqual(texts[:3], ["2023", "R&D", "Intern <remote>"])

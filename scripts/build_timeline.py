@@ -5,16 +5,25 @@ Run: python3 scripts/build_timeline.py
 
 from html import escape
 from pathlib import Path
+from typing import NamedTuple
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
-# One entry per stop, left to right: (year, title, detail, colour). The last stop is drawn as "now",
+
+class Stop(NamedTuple):
+    year: str
+    title: str
+    detail: str
+    color: str
+
+
+# One entry per stop, left to right. The last stop is drawn as "now",
 # with a hollow centre and a steady pulse.
 STOPS = [
-    ("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
-    ("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
-    ("2026", "Data Science", "Intern · Cognifyz", "#34D399"),
-    ("Now", "Open to work", "Data Science · ML", "#FBBF24"),
+    Stop("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
+    Stop("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
+    Stop("2026", "Data Science", "Intern · Cognifyz", "#34D399"),
+    Stop("Now", "Open to work", "Data Science · ML", "#FBBF24"),
 ]
 
 THEMES = {
@@ -32,7 +41,7 @@ def build(name: str) -> str:
     if len(STOPS) < 2:
         raise ValueError("the timeline needs at least two stops to draw a line between")
     theme = THEMES[name]
-    label = escape(f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}")
+    label = escape(f"Experience timeline, {STOPS[0].year} to {STOPS[-1].year.lower()}")
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
@@ -51,7 +60,7 @@ def build(name: str) -> str:
   </g>""")
 
     gradient = "".join(
-        f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{s[3]}"/>' for i, s in enumerate(STOPS)
+        f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{stop.color}"/>' for i, stop in enumerate(STOPS)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="{label}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title>{label}</title>
