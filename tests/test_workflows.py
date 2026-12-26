@@ -1,5 +1,6 @@
 """Checks on the GitHub workflows. Run from the root: python3 -m unittest discover tests"""
 
+import re
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,14 @@ class WorkflowsTest(unittest.TestCase):
         for path in WORKFLOWS:
             with self.subTest(workflow=path.name):
                 self.assertRegex(path.read_text(encoding="utf-8"), r"(?m)^permissions:\n  \S")
+
+    def test_every_job_has_a_time_limit(self):
+        for path in WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                jobs = path.read_text(encoding="utf-8").partition("\njobs:\n")[2]
+                names = re.findall(r"(?m)^  ([\w-]+):$", jobs)
+                self.assertTrue(names)
+                self.assertEqual(len(re.findall(r"(?m)^    timeout-minutes: \d+", jobs)), len(names))
 
 
 if __name__ == "__main__":
