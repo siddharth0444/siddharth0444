@@ -1,7 +1,11 @@
 """Tests for the Experience timeline. Run from the repository root: python3 -m unittest discover tests"""
 
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest import mock
 
 from scripts import build_timeline as timeline
@@ -58,6 +62,14 @@ class TimelineTest(unittest.TestCase):
     def test_unknown_theme_names_the_ones_that_exist(self):
         with self.assertRaisesRegex(ValueError, "dark, light"):
             timeline.build("sepia")
+
+    def test_script_creates_the_folder_and_writes_every_theme(self):
+        with tempfile.TemporaryDirectory() as folder:
+            assets = Path(folder) / "assets"
+            with mock.patch.object(timeline, "ASSETS", assets), redirect_stdout(StringIO()):
+                timeline.main()
+            written = {path.name: path.read_text(encoding="utf-8") for path in assets.iterdir()}
+        self.assertEqual(written, {f"experience-{theme}.svg": timeline.build(theme) for theme in timeline.THEMES})
 
 
 if __name__ == "__main__":
