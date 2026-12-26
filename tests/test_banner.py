@@ -2,8 +2,12 @@
 
 import random
 import re
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
 from unittest import mock
 
 from scripts import build_banner as banner
@@ -91,6 +95,13 @@ class ImageTest(unittest.TestCase):
             # The offsets are rounded to whole pixels, so allow one either way
             self.assertTrue(-1 <= float(dot.get("cx")) + dx <= banner.WIDTH + 1)
             self.assertTrue(-1 <= float(dot.get("cy")) + dy <= banner.HEIGHT + 1)
+
+    def test_script_creates_the_folder_and_writes_the_image(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "assets" / "banner.svg"
+            with mock.patch.object(banner, "OUT", out), redirect_stdout(StringIO()):
+                banner.main()
+            self.assertEqual(out.read_text(encoding="utf-8"), banner.build())
 
 
 if __name__ == "__main__":
