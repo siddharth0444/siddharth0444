@@ -1,5 +1,6 @@
 """Checks that apply to every image in assets/. Run from the root: python3 -m unittest discover tests"""
 
+import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -38,6 +39,14 @@ class ImagesTest(unittest.TestCase):
     def test_every_image_is_drawn_by_a_script(self):
         drawn = {build_banner.OUT.name} | {f"experience-{theme}.svg" for theme in build_timeline.THEMES}
         self.assertEqual({path.name for path in ASSETS.iterdir() if path.name != ".DS_Store"}, drawn)
+
+    def test_ids_are_unique_and_every_reference_has_one(self):
+        for path in IMAGES:
+            with self.subTest(image=path.name):
+                text = path.read_text(encoding="utf-8")
+                ids = re.findall(r'\bid="([^"]+)"', text)
+                self.assertEqual(len(ids), len(set(ids)))
+                self.assertEqual(set(re.findall(r"url\(#([^)]+)\)", text)), set(ids))
 
 
 if __name__ == "__main__":
