@@ -50,6 +50,11 @@ class TimelineTest(unittest.TestCase):
             texts = [e.text for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")]
         self.assertEqual(texts[:3], ["2023", "R&D", "Intern <remote>"])
 
+    def test_label_follows_the_stops(self):
+        with mock.patch.object(timeline, "STOPS", timeline.STOPS[1:]):
+            root = ET.fromstring(timeline.build("dark"))
+        self.assertEqual(root.get("aria-label"), "Experience timeline, 2024 to now")
+
 
 if __name__ == "__main__":
     unittest.main()

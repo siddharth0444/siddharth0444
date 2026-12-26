@@ -24,7 +24,6 @@ THEMES = {
 
 WIDTH, HEIGHT, LINE_Y = 840, 170, 62
 STEP = WIDTH // len(STOPS)  # space between stops
-LABEL = escape(f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}")
 LOOP = 7  # seconds for the light to travel the line once
 
 
@@ -32,6 +31,7 @@ def build(name: str) -> str:
     if len(STOPS) < 2:
         raise ValueError("the timeline needs at least two stops to draw a line between")
     theme = THEMES[name]
+    label = escape(f"Experience timeline, {STOPS[0][0]} to {STOPS[-1][0].lower()}")
     first, last = STEP // 2, WIDTH - STEP // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
@@ -52,8 +52,8 @@ def build(name: str) -> str:
     gradient = "".join(
         f'<stop offset="{i / (len(STOPS) - 1):.3f}" stop-color="{s[3]}"/>' for i, s in enumerate(STOPS)
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="{LABEL}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title>{LABEL}</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}" role="img" aria-label="{label}" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>{label}</title>
   <defs><linearGradient id="path" gradientUnits="userSpaceOnUse" x1="{first}" y1="0" x2="{last}" y2="0">{gradient}</linearGradient></defs>
   <style>
     .ring, .beat {{ opacity: 0; transform-box: fill-box; transform-origin: center; }}
