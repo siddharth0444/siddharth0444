@@ -93,6 +93,16 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual([e.get("stop-color") for e in gradient], [stop.color for stop in timeline.STOPS])
         self.assertEqual((float(gradient[0].get("offset")), float(gradient[-1].get("offset"))), (0, 1))
 
+    def test_there_is_room_for_another_stop(self):
+        stops = [timeline.Stop("2022", "Student", "BTech · JECRC", "#A78BFA"), *timeline.STOPS]
+        step = timeline.WIDTH // len(stops)
+        with mock.patch.multiple(timeline, STOPS=stops, STEP=step):
+            xs = sorted({float(e.get("x")) for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")})
+        self.assertEqual(len(xs), len(stops))
+        self.assertGreater(xs[0], 0)
+        self.assertLess(xs[-1], timeline.WIDTH)
+        self.assertEqual({after - before for before, after in zip(xs, xs[1:])}, {step})
+
 
 if __name__ == "__main__":
     unittest.main()
