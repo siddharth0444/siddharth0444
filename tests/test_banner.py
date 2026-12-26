@@ -85,6 +85,13 @@ class ImageTest(unittest.TestCase):
         texts = [e.text for e in ET.fromstring(banner.build()).iter(f"{SVG}text")]
         self.assertIn(f"R² = {r2:.2f}", texts)
 
+    def test_every_dot_starts_inside_the_banner(self):
+        for dot in ET.fromstring(banner.build()).iter(f"{SVG}circle"):
+            dx, dy = [int(offset) for offset in re.findall(r"--[xy]:(-?\d+)px", dot.get("style"))]
+            # The offsets are rounded to whole pixels, so allow one either way
+            self.assertTrue(-1 <= float(dot.get("cx")) + dx <= banner.WIDTH + 1)
+            self.assertTrue(-1 <= float(dot.get("cy")) + dy <= banner.HEIGHT + 1)
+
 
 if __name__ == "__main__":
     unittest.main()
