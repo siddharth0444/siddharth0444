@@ -4,6 +4,6 @@ line-length = 120
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B"]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "PTH", "RET", "SIM"]
 # The SVG templates are long single lines inside strings; wrapping them would change the images
 ignore = ["E501"]
