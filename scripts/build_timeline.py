@@ -25,6 +25,7 @@ THEMES = {
 WIDTH, HEIGHT, LINE_Y = 840, 170, 62
 STEP = WIDTH // len(STOPS)  # space between stops
 LOOP = 7  # seconds for the light to travel the line once
+TRAVEL = 0.7  # share of the loop the light spends crossing; it rests for the remainder
 
 
 def build(name: str) -> str:
@@ -36,8 +37,8 @@ def build(name: str) -> str:
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
         x = first + i * STEP
-        # The light crosses the line in the first 70% of the loop
-        delay = LOOP * 0.7 * i / (len(STOPS) - 1)
+        # Each stop pulses as the light reaches it
+        delay = LOOP * TRAVEL * i / (len(STOPS) - 1)
         now = i == len(STOPS) - 1
         core = theme["page"] if now else color
         stops.append(f"""
@@ -62,7 +63,7 @@ def build(name: str) -> str:
     .light {{ opacity: 0; animation: travel {LOOP}s linear infinite; }}
     @keyframes ring {{ 0% {{ opacity: .9; transform: scale(1); }} 18%, 100% {{ opacity: 0; transform: scale(2.6); }} }}
     @keyframes beat {{ 0% {{ opacity: .9; transform: scale(1); }} 80%, 100% {{ opacity: 0; transform: scale(2.4); }} }}
-    @keyframes travel {{ 0% {{ opacity: 1; transform: translateX(0); }} 69% {{ opacity: 1; }} 70%, 100% {{ opacity: 0; transform: translateX({last - first}px); }} }}
+    @keyframes travel {{ 0% {{ opacity: 1; transform: translateX(0); }} {TRAVEL - 0.01:.0%} {{ opacity: 1; }} {TRAVEL:.0%}, 100% {{ opacity: 0; transform: translateX({last - first}px); }} }}
     @media (prefers-reduced-motion: reduce) {{ .ring, .beat, .light {{ animation: none; }} }}
   </style>
   <path d="M{first} {LINE_Y}H{last}" stroke="{theme['line']}" stroke-width="4" stroke-linecap="round"/>
