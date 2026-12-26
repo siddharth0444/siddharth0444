@@ -80,6 +80,11 @@ class ImageTest(unittest.TestCase):
         for y in (y1, y2):
             self.assertTrue(0 < y < banner.HEIGHT)
 
+    def test_printed_r_squared_is_the_real_one(self):
+        *_, r2 = banner.fit(banner.sample(random.Random(banner.SEED)))
+        texts = [e.text for e in ET.fromstring(banner.build()).iter(f"{SVG}text")]
+        self.assertIn(f"R² = {r2:.2f}", texts)
+
 
 if __name__ == "__main__":
     unittest.main()
