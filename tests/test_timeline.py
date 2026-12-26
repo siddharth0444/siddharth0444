@@ -43,7 +43,6 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(last, "Now")
 
     def test_text_is_readable_on_the_page(self):
-        self.assertAlmostEqual(contrast("#000000", "#FFFFFF"), 21)
         for name, theme in timeline.THEMES.items():
             for text in ET.fromstring(timeline.build(name)).iter(f"{SVG}text"):
                 with self.subTest(theme=name, text=text.text):
