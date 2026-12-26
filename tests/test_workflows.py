@@ -22,6 +22,14 @@ class WorkflowsTest(unittest.TestCase):
                 self.assertTrue(names)
                 self.assertEqual(len(re.findall(r"(?m)^    timeout-minutes: \d+", jobs)), len(names))
 
+    def test_no_checkout_leaves_the_token_behind(self):
+        for path in WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                text = path.read_text(encoding="utf-8")
+                checkouts = len(re.findall(r"uses: actions/checkout@", text))
+                safe = len(re.findall(r"uses: actions/checkout@\S+\n +with:\n +persist-credentials: false", text))
+                self.assertEqual(safe, checkouts)
+
 
 if __name__ == "__main__":
     unittest.main()
