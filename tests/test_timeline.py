@@ -80,6 +80,14 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(delays[0], 0)
         self.assertLess(delays[-1], timeline.LOOP * timeline.TRAVEL)
 
+    def test_only_the_last_stop_is_drawn_as_now(self):
+        for name, theme in timeline.THEMES.items():
+            with self.subTest(theme=name):
+                circles = list(ET.fromstring(timeline.build(name)).iter(f"{SVG}circle"))
+                self.assertEqual([e.get("stroke") for e in circles if e.get("class") == "beat"], [timeline.STOPS[-1].color])
+                hollow = [e.get("stroke") for e in circles if e.get("fill") == theme["page"]]
+                self.assertEqual(hollow, [timeline.STOPS[-1].color])
+
 
 if __name__ == "__main__":
     unittest.main()
