@@ -73,6 +73,13 @@ class ImageTest(unittest.TestCase):
             root = ET.fromstring(banner.build())
         self.assertIn("R&D <Lab>", [e.text for e in root.iter(f"{SVG}text")])
 
+    def test_fitted_line_stays_inside_the_banner(self):
+        path = next(e for e in ET.fromstring(banner.build()).iter(f"{SVG}path") if e.get("class") == "line")
+        x1, y1, x2, y2 = [float(number) for number in re.findall(r"[\d.-]+", path.get("d"))]
+        self.assertEqual((x1, x2), (banner.LEFT, banner.RIGHT))
+        for y in (y1, y2):
+            self.assertTrue(0 < y < banner.HEIGHT)
+
 
 if __name__ == "__main__":
     unittest.main()
