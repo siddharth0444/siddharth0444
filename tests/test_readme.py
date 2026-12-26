@@ -105,6 +105,13 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(anchors)
         self.assertEqual(len(anchors), len(set(anchors)))
 
+    def test_contact_links_match_at_the_top_and_bottom(self):
+        # Contact badges are the links wrapped around a badge image
+        badge = r'<a href="([^"]+)"><img src="https://img\.shields\.io'
+        top, _, bottom = README.partition("## Connect With Me")
+        self.assertTrue(re.findall(badge, top))
+        self.assertEqual(re.findall(badge, top), re.findall(badge, bottom))
+
 
 if __name__ == "__main__":
     unittest.main()
