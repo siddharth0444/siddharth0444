@@ -40,6 +40,8 @@ TRAVEL = 0.7  # share of the loop the light spends crossing; it rests for the re
 def build(name: str) -> str:
     if len(STOPS) < 2:
         raise ValueError("the timeline needs at least two stops to draw a line between")
+    if name not in THEMES:
+        raise ValueError(f"unknown theme {name!r}, expected one of: {', '.join(THEMES)}")
     theme = THEMES[name]
     label = escape(f"Experience timeline, {STOPS[0].year} to {STOPS[-1].year.lower()}")
     first, last = STEP // 2, WIDTH - STEP // 2

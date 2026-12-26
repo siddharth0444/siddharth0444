@@ -55,6 +55,10 @@ class TimelineTest(unittest.TestCase):
             root = ET.fromstring(timeline.build("dark"))
         self.assertEqual(root.get("aria-label"), "Experience timeline, 2024 to now")
 
+    def test_unknown_theme_names_the_ones_that_exist(self):
+        with self.assertRaisesRegex(ValueError, "dark, light"):
+            timeline.build("sepia")
+
 
 if __name__ == "__main__":
     unittest.main()
