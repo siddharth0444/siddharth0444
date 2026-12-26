@@ -3,12 +3,36 @@
 import re
 import unittest
 from datetime import datetime
+from html.parser import HTMLParser
 from pathlib import Path
 
 from scripts import build_banner, build_timeline
 
 ROOT = Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+class TagChecker(HTMLParser):
+    """Collects tags that are closed in the wrong order, or never."""
+
+    VOID = {"br", "hr", "img", "source"}
+
+    def __init__(self):
+        super().__init__()
+        self.open, self.wrong = [], []
+
+    def handle_starttag(self, tag, attrs):
+        if tag not in self.VOID:
+            self.open.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        pass  # closes itself
+
+    def handle_endtag(self, tag):
+        if self.open and self.open[-1] == tag:
+            self.open.pop()
+        else:
+            self.wrong.append((tag, self.getpos()))
 
 
 class ReadmeTest(unittest.TestCase):
@@ -69,6 +93,12 @@ class ReadmeTest(unittest.TestCase):
             with self.subTest(picture=picture):
                 self.assertIn('media="(prefers-color-scheme: dark)"', picture)
                 self.assertIn("<img ", picture)
+
+    def test_html_tags_are_closed_in_order(self):
+        checker = TagChecker()
+        checker.feed(README)
+        checker.close()
+        self.assertEqual((checker.wrong, checker.open), ([], []))
 
 
 if __name__ == "__main__":
