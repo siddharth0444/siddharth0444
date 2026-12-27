@@ -102,6 +102,13 @@ class TimelineTest(unittest.TestCase):
         self.assertLess(xs[-1], timeline.WIDTH)
         self.assertEqual({after - before for before, after in zip(xs, xs[1:])}, {step})
 
+    def test_text_does_not_run_into_the_next_stop(self):
+        step = timeline.WIDTH / len(timeline.STOPS)
+        for text in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text"):
+            with self.subTest(text=text.text):
+                # Letters in these fonts are about 0.6 of the font size wide, or less
+                self.assertLess(len(text.text) * 0.6 * float(text.get("font-size")), step)
+
 
 if __name__ == "__main__":
     unittest.main()
