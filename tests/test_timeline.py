@@ -95,7 +95,7 @@ class TimelineTest(unittest.TestCase):
     def test_there_is_room_for_another_stop(self):
         stops = [timeline.Stop("2022", "Student", "BTech · JECRC", "#A78BFA"), *timeline.STOPS]
         step = timeline.WIDTH // len(stops)
-        with mock.patch.multiple(timeline, STOPS=stops, STEP=step):
+        with mock.patch.object(timeline, "STOPS", stops):
             xs = sorted({float(e.get("x")) for e in ET.fromstring(timeline.build("dark")).iter(f"{SVG}text")})
         self.assertEqual(len(xs), len(stops))
         self.assertGreater(xs[0], 0)

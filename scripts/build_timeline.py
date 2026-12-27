@@ -32,7 +32,6 @@ THEMES = {
 }
 
 WIDTH, HEIGHT, LINE_Y = 840, 170, 62
-STEP = WIDTH // len(STOPS)  # space between stops
 LOOP = 7  # seconds for the light to travel the line once
 TRAVEL = 0.7  # share of the loop the light spends crossing; it rests for the remainder
 
@@ -44,10 +43,11 @@ def build(name: str) -> str:
         raise ValueError(f"unknown theme {name!r}, expected one of: {', '.join(THEMES)}")
     theme = THEMES[name]
     label = escape(f"Experience timeline, {STOPS[0].year} to {STOPS[-1].year.lower()}")
-    first, last = STEP // 2, WIDTH - STEP // 2
+    step = WIDTH // len(STOPS)  # space between stops
+    first, last = step // 2, WIDTH - step // 2
     stops = []
     for i, (year, title, detail, color) in enumerate(STOPS):
-        x = first + i * STEP
+        x = first + i * step
         # Each stop pulses as the light reaches it
         delay = LOOP * TRAVEL * i / (len(STOPS) - 1)
         now = i == len(STOPS) - 1
