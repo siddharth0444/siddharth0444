@@ -103,6 +103,15 @@ class ImageTest(unittest.TestCase):
                 banner.main()
             self.assertEqual(out.read_text(encoding="utf-8"), banner.build())
 
+    def test_name_and_fields_end_before_the_plot(self):
+        for text in ET.fromstring(banner.build()).iter(f"{SVG}text"):
+            if text.get("class") == "r2":
+                continue  # sits under the plot
+            with self.subTest(text=text.text):
+                # Letters in these fonts are about 0.6 of the font size wide, or less
+                width = len(text.text) * 0.6 * float(text.get("font-size"))
+                self.assertLess(float(text.get("x")) + width, banner.LEFT)
+
 
 if __name__ == "__main__":
     unittest.main()
