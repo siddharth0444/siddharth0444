@@ -28,10 +28,11 @@ The `Check README images` workflow runs on every change to `scripts/`, `assets/`
 
 The `Run the tests` workflow runs the tests in `tests/` when the README, the scripts, the images, the workflows or the tests change. They cover:
 
-- **the scripts**: the least-squares fit, the timeline's order and timing, the files they write, and text with characters like `&`,
-- **the images**: up to date, readable contrast, screen reader labels, reduced motion, text inside the frame, and nothing loaded from outside,
-- **the README**: menu and contact links, alt text, closed HTML tags, tables, dark versions, https links, and certifications from newest to oldest,
-- **the workflows**: limited permissions, time limits, and no token left behind.
+- **the scripts**: the least-squares fit, the timeline's order, spacing and timing, the files they write, and text with characters like `&`,
+- **the images**: up to date, readable contrast, screen reader labels, reduced motion, text that fits, and nothing loaded from outside,
+- **the README**: menu and contact links, alt text, closed HTML tags, tables, dark versions, https links, badges, project links, internships that match the timeline, and certifications from newest to oldest,
+- **the workflows**: limited permissions, time limits, one run at a time, released action versions, the files they watch, and no token left behind,
+- **this guide**: every script and workflow is listed.
 
 Three more workflows look after the profile itself:
 
