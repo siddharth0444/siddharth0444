@@ -109,6 +109,13 @@ class TimelineTest(unittest.TestCase):
                 # Letters in these fonts are about 0.6 of the font size wide, or less
                 self.assertLess(len(text.text) * 0.6 * float(text.get("font-size")), step)
 
+    def test_every_theme_sets_the_same_colours(self):
+        dark, light = timeline.THEMES["dark"], timeline.THEMES["light"]
+        self.assertEqual(dark.keys(), light.keys())
+        for theme in (dark, light):
+            for color in theme.values():
+                self.assertRegex(color, r"^#[0-9A-F]{6}$")
+
 
 if __name__ == "__main__":
     unittest.main()
