@@ -112,6 +112,10 @@ class ImageTest(unittest.TestCase):
                 width = len(text.text) * 0.6 * float(text.get("font-size"))
                 self.assertLess(float(text.get("x")) + width, banner.LEFT)
 
+    def test_dots_use_every_colour(self):
+        dots = ET.fromstring(banner.build()).iter(f"{SVG}circle")
+        self.assertEqual({dot.get("fill") for dot in dots}, set(banner.COLORS))
+
 
 if __name__ == "__main__":
     unittest.main()
