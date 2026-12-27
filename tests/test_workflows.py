@@ -42,6 +42,13 @@ class WorkflowsTest(unittest.TestCase):
                 with self.subTest(workflow=path.name, action=action):
                     self.assertRegex(action, r"@(v\d+(\.\d+)*|[0-9a-f]{40})$")
 
+    def test_pushes_and_pull_requests_watch_the_same_files(self):
+        for path in WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                filters = re.findall(r"(?m)^    paths: (.+)$", path.read_text(encoding="utf-8"))
+                self.assertIn(len(filters), (0, 2))
+                self.assertLessEqual(len(set(filters)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
