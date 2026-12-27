@@ -168,6 +168,14 @@ class ReadmeTest(unittest.TestCase):
                 self.assertIn(title.lower(), about.lower())
                 self.assertRegex(about, rf"{detail.split(' · ')[1]}[^()]*\({year}\b")
 
+    def test_no_certification_is_dated_in_the_future(self):
+        section = README.partition("## Certifications")[2].partition("\n## ")[0]
+        dates = re.findall(r"\| (\w{3} \d{4}) \|$", section, re.MULTILINE)
+        self.assertTrue(dates)
+        for date in dates:
+            with self.subTest(date=date):
+                self.assertLessEqual(datetime.strptime(date, "%b %Y"), datetime.now())
+
 
 if __name__ == "__main__":
     unittest.main()
