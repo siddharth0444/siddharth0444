@@ -30,6 +30,11 @@ class WorkflowsTest(unittest.TestCase):
                 safe = len(re.findall(r"uses: actions/checkout@\S+\n +with:\n +persist-credentials: false", text))
                 self.assertEqual(safe, checkouts)
 
+    def test_no_workflow_runs_twice_at_once(self):
+        for path in WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                self.assertRegex(path.read_text(encoding="utf-8"), r"(?m)^concurrency:\n  group: \S")
+
 
 if __name__ == "__main__":
     unittest.main()
