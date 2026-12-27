@@ -7,6 +7,11 @@ permissions:
   contents: write
   pull-requests: write
 
+# A newer push replaces a merge that is still waiting for its checks
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   merge:
     # Only Dependabot's own pull requests, opened from a branch in this repo
