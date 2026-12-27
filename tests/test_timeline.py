@@ -116,6 +116,10 @@ class TimelineTest(unittest.TestCase):
             for color in theme.values():
                 self.assertRegex(color, r"^#[0-9A-F]{6}$")
 
+    def test_every_stop_has_its_own_colour(self):
+        colors = [stop.color for stop in timeline.STOPS]
+        self.assertEqual(len(colors), len(set(colors)))
+
 
 if __name__ == "__main__":
     unittest.main()
