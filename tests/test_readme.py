@@ -184,6 +184,11 @@ class ReadmeTest(unittest.TestCase):
         self.assertNotIn(None, links)
         self.assertEqual(len({link.group(1) for link in links}), len(rows))
 
+    def test_portfolio_address_is_the_same_everywhere(self):
+        addresses = re.findall(r"https://[\w-]*portfolio[\w-]*\.vercel\.app[^\s\")]*", README)
+        self.assertGreater(len(addresses), 1)
+        self.assertEqual(len(set(addresses)), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
