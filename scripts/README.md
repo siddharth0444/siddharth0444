@@ -33,6 +33,12 @@ The `Run the tests` workflow runs the tests in `tests/` when the README, the scr
 - **the README**: menu and contact links, alt text, closed HTML tags, tables, dark versions, https links, and certifications from newest to oldest,
 - **the workflows**: limited permissions, time limits, and no token left behind.
 
+Three more workflows look after the profile itself:
+
+- `Check README links` looks for dead links when the README changes and every Monday,
+- `Draw the contribution snake` redraws the snake every day and on every push to `main`, and publishes it on the `output` branch,
+- `Merge Dependabot updates` merges updates to the actions once every other check has passed.
+
 Run the same checks locally before pushing:
 
 ```bash
