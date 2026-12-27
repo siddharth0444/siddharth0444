@@ -35,6 +35,13 @@ class WorkflowsTest(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertRegex(path.read_text(encoding="utf-8"), r"(?m)^concurrency:\n  group: \S")
 
+    def test_every_action_is_used_at_a_released_version(self):
+        # A branch such as @main could change under the workflow at any time
+        for path in WORKFLOWS:
+            for action in re.findall(r"uses: (\S+)", path.read_text(encoding="utf-8")):
+                with self.subTest(workflow=path.name, action=action):
+                    self.assertRegex(action, r"@(v\d+(\.\d+)*|[0-9a-f]{40})$")
+
 
 if __name__ == "__main__":
     unittest.main()
