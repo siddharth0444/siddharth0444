@@ -49,6 +49,14 @@ class WorkflowsTest(unittest.TestCase):
                 self.assertIn(len(filters), (0, 2))
                 self.assertLessEqual(len(set(filters)), 1)
 
+    def test_every_watched_path_exists(self):
+        root = Path(__file__).resolve().parent.parent
+        for path in WORKFLOWS:
+            for paths in re.findall(r"(?m)^    paths: \[(.+)\]$", path.read_text(encoding="utf-8")):
+                for watched in re.findall(r"'([^']+)'", paths):
+                    with self.subTest(workflow=path.name, path=watched):
+                        self.assertTrue((root / watched.replace("/**", "")).exists())
+
 
 if __name__ == "__main__":
     unittest.main()
