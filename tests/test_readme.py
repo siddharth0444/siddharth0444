@@ -129,6 +129,19 @@ class ReadmeTest(unittest.TestCase):
         self.assertTrue(users)
         self.assertEqual(set(users), {"siddharth0444"})
 
+    def test_dark_and_light_versions_show_the_same_picture(self):
+        def neutral(url):
+            # Drop what may differ: the theme's name and its colours
+            url = re.sub(r"&(theme|background)=[^&]*", "", url)
+            return re.sub(r"-(dark|light)?(?=\.svg)|(?<=snake)(?=\.svg)", "", url)
+
+        pairs = re.findall(r'<source [^>]*srcset="([^"]+)"[^>]*>\s*<img src="([^"]+)"', README)
+        self.assertEqual(len(pairs), README.count("<picture>"))
+        for dark, light in pairs:
+            with self.subTest(dark=dark):
+                self.assertNotEqual(dark, light)
+                self.assertEqual(neutral(dark), neutral(light))
+
 
 if __name__ == "__main__":
     unittest.main()
