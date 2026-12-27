@@ -161,6 +161,13 @@ class ReadmeTest(unittest.TestCase):
             root = ET.fromstring(base64.b64decode(unquote(logo), validate=True))
             self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
 
+    def test_about_section_mentions_every_internship_on_the_timeline(self):
+        about = README.partition("## About Me")[2].partition("\n## ")[0]
+        for year, title, detail, _ in build_timeline.STOPS[:-1]:
+            with self.subTest(year=year, title=title):
+                self.assertIn(title.lower(), about.lower())
+                self.assertRegex(about, rf"{detail.split(' · ')[1]}[^()]*\({year}\b")
+
 
 if __name__ == "__main__":
     unittest.main()
