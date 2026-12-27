@@ -1,7 +1,9 @@
 """Checks on the profile README that need no network. Run from the root: python3 -m unittest discover tests"""
 
+import base64
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -151,6 +153,13 @@ class ReadmeTest(unittest.TestCase):
             with self.subTest(alt=alt):
                 # Shields writes a space as _ and a dash as --
                 self.assertEqual(unquote(label).replace("_", " ").replace("--", "-"), alt)
+
+    def test_embedded_logos_are_valid_images(self):
+        logos = re.findall(r"logo=data:image/svg%2bxml;base64,([^&\"]+)", README)
+        self.assertTrue(logos)
+        for logo in logos:
+            root = ET.fromstring(base64.b64decode(unquote(logo), validate=True))
+            self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
 
 
 if __name__ == "__main__":
