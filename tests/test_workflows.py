@@ -57,6 +57,14 @@ class WorkflowsTest(unittest.TestCase):
                     with self.subTest(workflow=path.name, path=watched):
                         self.assertTrue((root / watched.replace("/**", "")).exists())
 
+    def test_oldest_supported_python_is_tested(self):
+        root = Path(__file__).resolve().parent.parent
+        settings = (root / "pyproject.toml").read_text(encoding="utf-8")
+        major, minor = re.search(r'target-version = "py(\d)(\d+)"', settings).groups()
+        tests = (root / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+        self.assertIn(f"'{major}.{minor}'", re.search(r"python-version: \[(.+)\]", tests).group(1))
+        self.assertIn(f"Python {major}.{minor} or newer", (root / "scripts" / "README.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
