@@ -176,6 +176,14 @@ class ReadmeTest(unittest.TestCase):
             with self.subTest(date=date):
                 self.assertLessEqual(datetime.strptime(date, "%b %Y"), datetime.now())
 
+    def test_every_project_links_to_its_own_repository(self):
+        section = README.partition("**Highlights**")[2].partition("\n**")[0]
+        rows = re.findall(r"^\| (?!Project |:--)(.+?) \|", section, re.MULTILINE)
+        self.assertTrue(rows)
+        links = [re.fullmatch(r"\[[^\]]+\]\(https://github\.com/siddharth0444/([\w-]+)\)", row) for row in rows]
+        self.assertNotIn(None, links)
+        self.assertEqual(len({link.group(1) for link in links}), len(rows))
+
 
 if __name__ == "__main__":
     unittest.main()
