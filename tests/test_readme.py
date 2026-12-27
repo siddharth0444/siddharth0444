@@ -193,6 +193,14 @@ class ReadmeTest(unittest.TestCase):
         silent = re.findall(r'<img src="([^"]+)" alt=""', README)
         self.assertEqual([url for url in silent if "capsule-render.vercel.app" not in url], [])
 
+    def test_headings_do_not_skip_a_level(self):
+        # The banner stands in for the top heading, so sections start at level two
+        level = 1
+        for marks in re.findall(r"^(#+) ", README, re.MULTILINE):
+            self.assertGreater(len(marks), 1)
+            self.assertLessEqual(len(marks), level + 1)
+            level = len(marks)
+
 
 if __name__ == "__main__":
     unittest.main()
