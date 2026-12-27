@@ -189,6 +189,10 @@ class ReadmeTest(unittest.TestCase):
         self.assertGreater(len(addresses), 1)
         self.assertEqual(len(set(addresses)), 1)
 
+    def test_only_the_divider_has_empty_alt_text(self):
+        silent = re.findall(r'<img src="([^"]+)" alt=""', README)
+        self.assertEqual([url for url in silent if "capsule-render.vercel.app" not in url], [])
+
 
 if __name__ == "__main__":
     unittest.main()
