@@ -15,6 +15,14 @@ class GuideTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"^\| `([^`]+)` \|", GUIDE, re.MULTILINE)), scripts)
         self.assertEqual(set(re.findall(r"^python3 scripts/(\S+)$", GUIDE, re.MULTILINE)), scripts)
 
+    def test_explains_every_workflow(self):
+        workflows = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+        self.assertTrue(workflows)
+        for path in workflows:
+            with self.subTest(workflow=path.name):
+                name = re.search(r"^name: (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE).group(1)
+                self.assertIn(f"`{name}`", GUIDE)
+
 
 if __name__ == "__main__":
     unittest.main()
