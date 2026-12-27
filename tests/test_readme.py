@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 from scripts import build_banner, build_timeline
 
@@ -141,6 +142,15 @@ class ReadmeTest(unittest.TestCase):
             with self.subTest(dark=dark):
                 self.assertNotEqual(dark, light)
                 self.assertEqual(neutral(dark), neutral(light))
+
+    def test_skill_badges_show_the_skill_in_their_alt_text(self):
+        section = README.partition("## Technical Skills")[2].partition("\n## ")[0]
+        badges = re.findall(r'shields\.io/badge/([^?"]+)-\w+\?[^"]*" alt="([^"]+)"', section)
+        self.assertEqual(len(badges), section.count("<img "))
+        for label, alt in badges:
+            with self.subTest(alt=alt):
+                # Shields writes a space as _ and a dash as --
+                self.assertEqual(unquote(label).replace("_", " ").replace("--", "-"), alt)
 
 
 if __name__ == "__main__":
