@@ -1,9 +1,9 @@
 <a id="top"></a>
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/banner.svg" alt="Siddharth Rajak — Data Science · Machine Learning" width="100%" />
+<img src="https://raw.githubusercontent.com/siddharth0444/siddharth0444/main/assets/banner.svg" alt="Siddharth Rajak — Web × AI Engineer · Full-Stack" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3500&pause=1200&color=7DD3FC&center=true&vCenter=true&width=620&height=40&lines=Data+Scientist+%26+ML+Engineer;Building+end-to-end+ML+and+NLP+projects;BTech+CS+graduate+%C2%B7+Available+immediately" alt="Data Scientist and Machine Learning Engineer" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=3500&pause=1200&color=7DD3FC&center=true&vCenter=true&width=620&height=40&lines=Web+%C3%97+AI+Engineer;I+build+web+apps+with+AI+people+can+use;BTech+CS+graduate+%C2%B7+Available+immediately" alt="Web × AI Engineer: I build web apps with AI people can use" />
 
 <p>
   <b>BTech CS Graduate (2026)</b>&nbsp;&nbsp;·&nbsp;&nbsp;Jaipur, Rajasthan, India&nbsp;&nbsp;·&nbsp;&nbsp;<b>Available to join immediately</b>
@@ -26,32 +26,34 @@
 
 <br />
 
-I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end to end: cleaning and exploring data, training and comparing models, and putting the results behind an API or an interactive app that people can actually use.
+I'm a Web × AI Engineer: a full-stack developer who puts AI inside real products. I've built an AI agent that links an iPhone app to a Mac app, an online shop that takes real payments, and a machine learning model that runs in the browser.
 
 <a id="highlights"></a>
 **Highlights**
 
 | Project | Result |
 | :-- | :-- |
-| [Credit Risk Scorer](https://github.com/siddharth0444/credit-risk-scorer) | ROC-AUC **0.780** on 30k customers; cost-based threshold cuts expected loss by **27%** · [live app](https://siddharth0444.github.io/credit-risk-scorer/) |
-| [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis) | Lockdown cut NO₂ by **~39%** and PM2.5 by **~33%**, estimated with difference-in-differences across 26 cities |
 | [Deckhand](https://github.com/siddharth0444/deckhand) | AI agent: chat from an iPhone and Claude does the work on your Mac, with human approval for risky steps · TypeScript, React Native, Electron |
+| [Credit Risk Scorer](https://github.com/siddharth0444/credit-risk-scorer) | Model runs in the browser; ROC-AUC **0.780** on 30k customers; cost-based threshold cuts expected loss by **27%** · [live app](https://siddharth0444.github.io/credit-risk-scorer/) |
 | [SupportIQ](https://github.com/siddharth0444/supportiq-customer-support-intelligence) | Ticket intent, sentiment and priority served through FastAPI and a Streamlit dashboard · MVP in development |
-| [Personal Portfolio](https://github.com/siddharth0444/siddharth-portfolio) | Notebook-style React site with real result charts, deployed on Vercel · [live site](https://siddharth-portfolio-navy.vercel.app) |
+| [Personal Portfolio](https://github.com/siddharth0444/siddharth-portfolio) | Animated, notebook-style React site with a demo to try for every main project · [live site](https://siddharth-portfolio-navy.vercel.app) |
+| [India Air Quality Analysis](https://github.com/siddharth0444/india-air-quality-analysis) | Lockdown cut NO₂ by **~39%** and PM2.5 by **~33%**, estimated with difference-in-differences across 26 cities |
+
+Also live: [Our Strange Town](https://ourstrangetown.com), the website and shop I built for my story channel. It takes real payments through Razorpay, checks every one on the server and signs its download links, without keeping a database of orders. The code is private.
 
 **What I can work on**
 
-- Exploratory data analysis and visual reporting with Pandas, Matplotlib and Seaborn
-- Training, comparing and evaluating regression and classification models with scikit-learn
-- Text classification pipelines for NLP problems (TF-IDF with linear models)
-- Serving models through FastAPI services and Streamlit dashboards, backed by tests and CI
-- LLM and AI engineering: prompt engineering, AI workflows, command-line integrations and testing, with deployment on Vercel
+- Web apps with React, TypeScript and Node.js, from the page to the server
+- AI agents: tool calling, human approval for risky steps, and limits on what a tricked model can do
+- REST APIs, WebSockets, webhooks and online payments
+- Mobile and desktop apps with React Native (Expo) and Electron
+- Machine learning in Python: training and evaluating models with scikit-learn, and serving them with FastAPI or in the browser
 
 **Right now**
 
 - Taking SupportIQ from synthetic demo data to a human-labelled benchmark.
 - Building Deckhand, my phone-to-Mac AI agent, past its working prototype.
-- Looking for Data Scientist and ML Engineer roles, and ready to start immediately.
+- Looking for full-stack, software developer and AI engineer roles, and ready to start immediately.
 
 <br />
 
@@ -59,9 +61,9 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 - BTech in Computer Science and Engineering, Jaipur Engineering College and Research Centre (JECRC), 2022–2026.
 - Two data science internships: Cognifyz IT Solutions (2026, remote) and Upflairs (2024), plus a web development internship at Upflairs (2023).
-- Most interested in turning raw data into models and tools that answer a concrete question.
-- Every project ships with reproducible notebooks, documented results, automated tests, CI, and clearly stated limitations.
-- Open to Data Scientist and Machine Learning Engineer roles, and available to start immediately.
+- Most interested in putting AI inside products people use every day, and keeping it safe.
+- My main projects come with automated tests, CI and clearly stated limitations.
+- Open to full-stack, software developer and AI engineer roles, remote or on site, and available to start immediately.
 
 <br />
 
@@ -101,6 +103,10 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <img src="https://img.shields.io/badge/Python-161B22?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" /><img src="https://img.shields.io/badge/Java-161B22?style=for-the-badge&logo=openjdk&logoColor=ED8B00" alt="Java" /><img src="https://img.shields.io/badge/C++-161B22?style=for-the-badge&logo=cplusplus&logoColor=00599C" alt="C++" /><img src="https://img.shields.io/badge/SQL-161B22?style=for-the-badge" alt="SQL" />
 
+**Web, apps and AI engineering**
+
+<img src="https://img.shields.io/badge/TypeScript-161B22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" /><img src="https://img.shields.io/badge/React-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /><img src="https://img.shields.io/badge/Node.js-161B22?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E" alt="Node.js" /><img src="https://img.shields.io/badge/React_Native-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" /><img src="https://img.shields.io/badge/Electron-161B22?style=for-the-badge&logo=electron&logoColor=9FEAF9" alt="Electron" /><img src="https://img.shields.io/badge/Vite-161B22?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite" /><img src="https://img.shields.io/badge/Claude_API-161B22?style=for-the-badge&logo=anthropic&logoColor=D97757" alt="Claude API" /><img src="https://img.shields.io/badge/Vercel-161B22?style=for-the-badge&logo=vercel&logoColor=E6EDF3" alt="Vercel" />
+
 **Data Science**
 
 <img src="https://img.shields.io/badge/NumPy-161B22?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy" /><img src="https://img.shields.io/badge/Pandas-161B22?style=for-the-badge&logo=pandas&logoColor=E70488" alt="Pandas" /><img src="https://img.shields.io/badge/Matplotlib-161B22?style=for-the-badge" alt="Matplotlib" /><img src="https://img.shields.io/badge/Seaborn-161B22?style=for-the-badge" alt="Seaborn" /><img src="https://img.shields.io/badge/Statistics-161B22?style=for-the-badge" alt="Statistics" /><img src="https://img.shields.io/badge/Exploratory_Data_Analysis-161B22?style=for-the-badge" alt="Exploratory Data Analysis" />
@@ -108,10 +114,6 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 **Machine Learning**
 
 <img src="https://img.shields.io/badge/scikit--learn-161B22?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" alt="scikit-learn" /><img src="https://img.shields.io/badge/Supervised_Learning-161B22?style=for-the-badge" alt="Supervised Learning" /><img src="https://img.shields.io/badge/Unsupervised_Learning-161B22?style=for-the-badge" alt="Unsupervised Learning" /><img src="https://img.shields.io/badge/Model_Evaluation-161B22?style=for-the-badge" alt="Model Evaluation" />
-
-**Web, apps and AI engineering**
-
-<img src="https://img.shields.io/badge/TypeScript-161B22?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" /><img src="https://img.shields.io/badge/React-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /><img src="https://img.shields.io/badge/React_Native-161B22?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native" /><img src="https://img.shields.io/badge/Electron-161B22?style=for-the-badge&logo=electron&logoColor=9FEAF9" alt="Electron" /><img src="https://img.shields.io/badge/Vite-161B22?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite" /><img src="https://img.shields.io/badge/Claude_API-161B22?style=for-the-badge&logo=anthropic&logoColor=D97757" alt="Claude API" /><img src="https://img.shields.io/badge/Vercel-161B22?style=for-the-badge&logo=vercel&logoColor=E6EDF3" alt="Vercel" />
 
 **Tools used in my projects**
 
@@ -161,7 +163,7 @@ I'm a Data Scientist and AI/ML Engineer. I build machine learning projects end t
 
 <div align="center">
 
-I'm looking for Data Science, Machine Learning and AI Engineering roles where I can work on real data problems. If you're hiring, or would like to collaborate on projects, I'd be glad to hear from you.
+I'm looking for full-stack, software developer and AI engineering roles where I can build real products. If you're hiring, or would like to collaborate on projects, I'd be glad to hear from you.
 
 <br /><br />
 

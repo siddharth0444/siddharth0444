@@ -40,6 +40,6 @@
     <circle cx="735" cy="62" r="9" fill="#0D1117" stroke="#FBBF24" stroke-width="3"/>
     <text x="735" y="32" font-size="17" font-weight="700" fill="#FBBF24">Now</text>
     <text x="735" y="108" font-size="19" font-weight="600" fill="#E6EDF3">Open to work</text>
-    <text x="735" y="133" font-size="16" fill="#9198A1">Data Science · ML</text>
+    <text x="735" y="133" font-size="16" fill="#9198A1">Full-stack · AI</text>
   </g>
 </svg>

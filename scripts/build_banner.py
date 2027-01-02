@@ -10,7 +10,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets" / "banner.svg"
 
 NAME = "Siddharth Rajak"
-FIELDS = ["Data Science", "Machine Learning"]
+FIELDS = ["Web × AI Engineer", "Full-Stack"]
 
 WIDTH, HEIGHT = 840, 190
 LEFT, RIGHT, TOP, BOTTOM = 470, 800, 34, 150  # plot area

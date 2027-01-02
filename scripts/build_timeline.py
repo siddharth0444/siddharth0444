@@ -23,7 +23,7 @@ STOPS = [
     Stop("2023", "Web Development", "Intern · Upflairs", "#F472B6"),
     Stop("2024", "Data Science", "Intern · Upflairs", "#38BDF8"),
     Stop("2026", "Data Science", "Intern · Cognifyz", "#34D399"),
-    Stop("Now", "Open to work", "Data Science · ML", "#FBBF24"),
+    Stop("Now", "Open to work", "Full-stack · AI", "#FBBF24"),
 ]
 
 THEMES = {
